@@ -730,6 +730,8 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .hero-top {
@@ -806,14 +808,19 @@
 
     .hero-badges {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 10px;
       padding-block-start: 12px;
       border-top: 1px solid var(--line);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .hero-info {
       display: flex;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .order-mode-switch {
@@ -825,6 +832,8 @@
       background-color: var(--bg-sunken);
       border: 1px solid var(--line);
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .order-mode-btn {
@@ -833,13 +842,14 @@
       justify-content: center;
       gap: 6px;
       min-height: 44px;
-      padding: 6px 10px;
+      min-width: 0;
+      padding: 6px 6px;
       border-radius: calc(var(--radius-sm) - 3px);
       border: 1px solid transparent;
       background-color: transparent;
       color: var(--muted);
       font-family: var(--font-body);
-      font-size: var(--fs-sm);
+      font-size: clamp(0.76rem, 3.2vw, 0.875rem);
       font-weight: 500;
       white-space: nowrap;
     }
@@ -1230,6 +1240,8 @@
       display: flex;
       align-items: stretch;
       gap: 8px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .action-btn {
@@ -1308,6 +1320,442 @@
 
     .action-btn:active {
       transform: scale(.98);
+    }
+
+    /* ======================================================================
+       LOYALTY CARD & SMS OTP SHEET
+       ====================================================================== */
+    .loyalty-hero-btn {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 62px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1.5px solid #DECBB7;
+      background: linear-gradient(135deg, #54212A 0%, #732B38 55%, #3E151D 100%);
+      color: #FAF5EF;
+      box-shadow: 0 6px 18px rgba(84, 33, 42, .22);
+      text-align: start;
+      transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+    }
+
+    .loyalty-hero-btn:active {
+      transform: scale(.985);
+    }
+
+    .loyalty-hero-btn.has-free {
+      border-color: #86EFAC;
+      background: linear-gradient(135deg, #0F6B35 0%, #15803D 100%);
+      box-shadow: 0 6px 18px rgba(15, 107, 53, .28);
+    }
+
+    .loyalty-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .loyalty-hero-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F6CE78 0%, #D49635 100%);
+      color: #3A141B;
+      box-shadow: 0 2px 10px rgba(246, 206, 120, .35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .loyalty-hero-btn.has-free .loyalty-hero-ico {
+      background: #FFFFFF;
+      color: #0F6B35;
+      box-shadow: none;
+    }
+
+    .loyalty-hero-ico svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .loyalty-hero-txt {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 2px;
+    }
+
+    .loyalty-hero-txt b {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.8rem, 3.4vw, 0.92rem);
+      line-height: 1.3;
+      color: #FAF5EF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .loyalty-hero-txt small {
+      font-size: var(--fs-xs);
+      color: rgba(250, 245, 239, .86);
+      line-height: 1.4;
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .loyalty-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background-color: #DECBB7;
+      color: #3A141B;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+    }
+
+    .loyalty-hero-btn.has-free .loyalty-hero-pill {
+      background-color: #FFFFFF;
+      color: #0F6B35;
+    }
+
+    .loyalty-card-visual {
+      background: linear-gradient(145deg, #54212A 0%, #3A141B 100%);
+      color: #FAF5EF;
+      border: 1px solid rgba(222, 203, 183, .28);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .loyalty-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .loyalty-card-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .loyalty-card-brand strong {
+      font-family: var(--font-display);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      color: #FAF5EF;
+      line-height: 1.3;
+    }
+
+    .loyalty-card-brand span {
+      font-size: var(--fs-xs);
+      color: #DECBB7;
+    }
+
+    .loyalty-free-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: rgba(222, 203, 183, .16);
+      border: 1px solid rgba(222, 203, 183, .38);
+      color: #DECBB7;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .loyalty-free-badge.is-ready {
+      background-color: #0F6B35;
+      border-color: #6FD08C;
+      color: #FFFFFF;
+    }
+
+    .loyalty-stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stamp-slot {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(222, 203, 183, .45);
+      background-color: rgba(255, 255, 255, .05);
+      color: rgba(222, 203, 183, .7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-latin);
+      font-weight: 700;
+      font-size: 0.85rem;
+      position: relative;
+      transition: transform var(--dur-base) var(--ease-spring), background-color var(--dur-fast) ease;
+    }
+
+    .stamp-slot.is-filled {
+      border-style: solid;
+      border-color: #DECBB7;
+      background-color: #DECBB7;
+      color: #54212A;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+    }
+
+    .stamp-slot.is-reward {
+      border-style: dashed;
+      border-color: #DECBB7;
+      background-color: rgba(222, 203, 183, .14);
+      color: #DECBB7;
+      font-family: var(--font-body);
+      font-size: 0.66rem;
+      line-height: 1.15;
+      text-align: center;
+      padding: 2px;
+    }
+
+    .stamp-slot.is-reward.is-unlocked {
+      border-style: solid;
+      border-color: #6FD08C;
+      background-color: #0F6B35;
+      color: #FFFFFF;
+    }
+
+    .stamp-slot svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .loyalty-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(222, 203, 183, .18);
+      font-size: var(--fs-xs);
+      color: rgba(250, 245, 239, .85);
+    }
+
+    .loyalty-rule-note {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      font-size: var(--fs-xs);
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .loyalty-rule-note strong {
+      color: var(--ink);
+    }
+
+    .otp-input {
+      text-align: center;
+      letter-spacing: 0.38em;
+      font-family: var(--font-latin);
+      font-size: 1.35rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .loyalty-tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .loyalty-tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      font-size: var(--fs-xs);
+    }
+
+    .loyalty-tx-row strong {
+      display: block;
+      font-size: var(--fs-sm);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .loyalty-tx-row small {
+      color: var(--muted);
+    }
+
+    .loyalty-tx-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+      background-color: var(--crema-soft);
+      color: var(--crema-text);
+    }
+
+    .loyalty-tx-badge.is-redeem {
+      background-color: var(--open-soft);
+      color: var(--open);
+    }
+
+    .loyalty-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .loyalty-actions-row > button {
+      flex: 1 1 130px;
+    }
+
+    .loyalty-qr-wrap {
+      background-color: #FFFFFF;
+      color: #54212A;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .loyalty-qr-box {
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loyalty-qr-box svg,
+    .loyalty-qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .loyalty-qr-caption {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #54212A;
+      line-height: 1.4;
+    }
+
+    .wallet-add-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background-color: #111111;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, .18);
+      font-family: var(--font-display);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) ease;
+    }
+
+    .wallet-add-btn:active {
+      transform: scale(.985);
+    }
+
+    .wallet-add-btn.is-pending {
+      background-color: #2A1D20;
+      color: #FAF5EF;
+      border-color: rgba(222, 203, 183, .28);
+    }
+
+    .cart-loyalty-box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cart-loyalty-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--fs-xs);
+    }
+
+    .cart-loyalty-top strong {
+      font-size: var(--fs-sm);
+      color: var(--ink);
+    }
+
+    .cart-loyalty-connect-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--line-strong);
+      background-color: var(--crema-soft);
+      color: var(--ink);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cart-redeem-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--open);
+      background-color: var(--open-soft);
+      color: var(--open);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cart-redeem-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--open);
+      flex-shrink: 0;
     }
 
     .meta-badge {
@@ -1463,15 +1911,7 @@
     }
 
     .cat-indicator {
-      position: absolute;
-      top: 8px;
-      left: 0;
-      height: 40px;
-      border-radius: 999px;
-      background-color: var(--ink);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
+      display: none;
     }
 
     .cat-tab {
@@ -1501,12 +1941,6 @@
       background-color: var(--ink);
       color: var(--on-ink);
       border-color: var(--ink);
-    }
-
-    /* When FLIP indicator is active, make active tab transparent so sliding pill shows through */
-    .cat-nav.has-indicator .cat-tab[aria-selected="true"] {
-      background-color: transparent;
-      border-color: transparent;
     }
 
     .cat-tab-count {
@@ -3811,6 +4245,20 @@
               <span class="action-txt"><b>قيّمنا</b></span>
             </a>
           </div>
+          <button type="button" id="heroLoyaltyBtn" class="loyalty-hero-btn" aria-label="فتح نقاط ولاء أكواب واف">
+            <span class="loyalty-hero-left">
+              <span class="loyalty-hero-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </span>
+              <span class="loyalty-hero-txt">
+                <b id="heroLoyaltyTitle">نقاط ولاء • أكواب واف</b>
+                <small id="heroLoyaltySub">كل كوب كبير = 1 كوب • 5 أكواب والسادس مجاناً</small>
+              </span>
+            </span>
+            <span id="heroLoyaltyPill" class="loyalty-hero-pill">سجّل الآن</span>
+          </button>
         </div>
       </div>
     </section>
@@ -4081,8 +4529,25 @@
     </div>
   </div>
 
+  <!-- 10E. LOYALTY CUPS SHEET (5 LARGE CUPS -> 6TH FREE + QR & APPLE WALLET) -->
+  <div id="loyaltySheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="loyaltySheetTitle" aria-hidden="true">
+    <div class="sheet-panel">
+      <div class="sheet-handle-zone" aria-hidden="true"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <h2 id="loyaltySheetTitle" class="sheet-title">بطاقة أكواب واف</h2>
+        <button type="button" class="sheet-close" data-close-sheet="loyaltySheet" aria-label="إغلاق بطاقة الولاء">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="loyaltySheetBody" class="sheet-body"></div>
+    </div>
+  </div>
+
 <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
+  <script src="./supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     // =========================================================================
     // إعدادات واف كافيه (WAF CAFE) والمنيو والأسعار
@@ -6587,10 +7052,13 @@
         `
         : '';
 
+      const loyaltyCartHtml = renderCartLoyaltyHtml();
+
       body.innerHTML = `
         <div class="cart-list">${linesHtml}</div>
         ${modesHtml}
         ${deliveryHtml}
+        ${loyaltyCartHtml}
         <div>
           <label for="customerNameInput" class="field-label">اسم العميل ${CONFIG.REQUIRE_NAME ? '<span style="color:var(--crema-text);">*</span>' : '<span class="option-hint">(اختياري)</span>'}</label>
           <input id="customerNameInput" type="text" class="field-input" maxlength="60" placeholder="اكتب اسمك الكريم..." value="${escapeHtml(customerName)}" autocomplete="name" />
@@ -6601,6 +7069,13 @@
           <textarea id="generalNoteInput" class="field-textarea" maxlength="200" placeholder="مثلاً: وقت الوصول المتوقع أو نوع السيارة...">${escapeHtml(generalNote)}</textarea>
         </div>
       `;
+
+      const redeemCb = document.getElementById('cartRedeemFreeToggle');
+      if (redeemCb) {
+        redeemCb.addEventListener('change', () => {
+          loyaltyState.useFreeCupInOrder = redeemCb.checked;
+        });
+      }
 
       const nameInput = document.getElementById('customerNameInput');
       nameInput.addEventListener('input', () => {
@@ -6622,6 +7097,13 @@
       lines.push(`${RLM}نوع الطلب: *${selectedOrderMode}* (${CONFIG.BRANCH_NAME})`);
       if (customerName.trim()) {
         lines.push(`${RLM}اسم العميل: *${customerName.trim()}*`);
+      }
+      if (loyaltyState.account && loyaltyState.account.phone) {
+        const localPhone = formatLocalSaudiPhone(loyaltyState.account.phone);
+        lines.push(`${RLM}📱 جوال الولاء: ${localPhone}`);
+        if (loyaltyState.useFreeCupInOrder && (loyaltyState.account.free_cups || 0) > 0) {
+          lines.push(`${RLM}🎁 *طلب استبدال كوب مجاني* (الرصيد المتاح: ${loyaltyState.account.free_cups})`);
+        }
       }
       lines.push('──────────────');
       lines.push(`${RLM}*تفاصيل الطلب:*`);
@@ -7070,6 +7552,10 @@
           openLocationPicker(true);
           return;
         }
+        if (e.target.closest('#cartLoyaltyConnectBtn') || e.target.closest('#cartLoyaltyManageBtn')) {
+          openLoyaltySheet();
+          return;
+        }
       });
 
       document.getElementById('sendWhatsappBtn').addEventListener('click', sendOrderViaWhatsApp);
@@ -7154,6 +7640,7 @@
         document.getElementById('pwaBanner').hidden = true;
         try { localStorage.setItem(STORAGE_BANNER_KEY, String(Date.now())); } catch {}
       });
+      document.getElementById('heroLoyaltyBtn').addEventListener('click', openLoyaltySheet);
       document.getElementById('copyUrlBtn').addEventListener('click', () => {
         copyTextToClipboard(window.location.href, 'تم نسخ رابط الموقع');
       });
@@ -7175,6 +7662,467 @@
       });
     }
 
+
+    // =========================================================================
+    // LOYALTY CUPS SYSTEM (FREE PHONE + 4-DIGIT PIN + QR + APPLE WALLET)
+    // =========================================================================
+    const loyaltyCfg = window.WAF_SUPABASE_CONFIG || {};
+    const LOYALTY_TOKEN_KEY = 'waf_loyalty_session_v1';
+    let supabaseClient = null;
+    const loyaltyState = {
+      configured: false,
+      loading: false,
+      pendingPhoneLocal: '',
+      pendingName: '',
+      stampsTarget: Number(loyaltyCfg.STAMPS_TARGET) || 5,
+      account: null,
+      transactions: [],
+      useFreeCupInOrder: false,
+      errorMsg: ''
+    };
+
+    function getSavedLoyaltyToken() {
+      try { return localStorage.getItem(LOYALTY_TOKEN_KEY) || ''; } catch { return ''; }
+    }
+
+    function saveLoyaltyToken(token) {
+      try {
+        if (token) localStorage.setItem(LOYALTY_TOKEN_KEY, token);
+        else localStorage.removeItem(LOYALTY_TOKEN_KEY);
+      } catch {}
+    }
+
+    function normalizeSaudiPhone(raw) {
+      let digits = String(raw || '').replace(/\D+/g, '');
+      if (digits.startsWith('00966')) digits = digits.slice(5);
+      else if (digits.startsWith('966')) digits = digits.slice(3);
+      else if (digits.startsWith('05')) digits = digits.slice(1);
+      if (digits.length !== 9 || !digits.startsWith('5')) return null;
+      return {
+        e164: `+966${digits}`,
+        local: `0${digits}`
+      };
+    }
+
+    function formatLocalSaudiPhone(raw) {
+      const parsed = normalizeSaudiPhone(raw);
+      return parsed ? parsed.local : String(raw || '');
+    }
+
+    function buildLoyaltyQrMarkup(payload, localPhone) {
+      try {
+        if (typeof window.qrcode === 'function') {
+          const qr = window.qrcode(0, 'M');
+          qr.addData(payload);
+          qr.make();
+          if (typeof qr.createSvgTag === 'function') {
+            return qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+          }
+          return qr.createImgTag(4, 4);
+        }
+      } catch {}
+      return `<div class="num" dir="ltr" style="font-weight:700;color:#54212A;padding:12px;">${escapeHtml(localPhone)}</div>`;
+    }
+
+    function updateHeroLoyaltyUI() {
+      const btn = document.getElementById('heroLoyaltyBtn');
+      const title = document.getElementById('heroLoyaltyTitle');
+      const sub = document.getElementById('heroLoyaltySub');
+      const pill = document.getElementById('heroLoyaltyPill');
+      if (!btn || !title || !sub || !pill) return;
+
+      const acc = loyaltyState.account;
+      const target = loyaltyState.stampsTarget || 5;
+      if (acc) {
+        const freeCups = Number(acc.free_cups || 0);
+        const stamps = Number(acc.stamps || 0);
+        btn.classList.toggle('has-free', freeCups > 0);
+        title.textContent = acc.customer_name ? `نقاط ولاء • ${acc.customer_name}` : 'نقاط ولاء • أكواب واف';
+        if (freeCups > 0) {
+          sub.textContent = `مبروك! لديك ${freeCups} كوب مجاني جاهز للاستبدال • رصيدك الحالي ${stamps}/${target}`;
+          pill.textContent = `${freeCups} مجاني`;
+        } else {
+          const left = Math.max(1, target - stamps);
+          sub.textContent = `${stamps} من ${target} أكواب كبيرة • متبقي ${left} للكوب المجاني`;
+          pill.textContent = `${stamps} / ${target}`;
+        }
+      } else {
+        btn.classList.remove('has-free');
+        title.textContent = 'نقاط ولاء • أكواب واف';
+        sub.textContent = loyaltyCfg.RULE_TEXT || 'كل كوب حجم كبير = 1 كوب • 5 أكواب والسادس مجاناً';
+        pill.textContent = 'سجّل الآن';
+      }
+    }
+
+    function renderCartLoyaltyHtml() {
+      if (loyaltyState.account) {
+        const acc = loyaltyState.account;
+        const target = loyaltyState.stampsTarget || 5;
+        const freeCups = Number(acc.free_cups || 0);
+        const localPhone = formatLocalSaudiPhone(acc.phone);
+        const redeemBox = freeCups > 0
+          ? `
+            <label class="cart-redeem-row">
+              <span>🎁 استبدال كوب مجاني في هذا الطلب (متاح: <span class="num">${freeCups}</span>)</span>
+              <input id="cartRedeemFreeToggle" type="checkbox" ${loyaltyState.useFreeCupInOrder ? 'checked' : ''} />
+            </label>
+          `
+          : '';
+        return `
+          <div class="cart-loyalty-box">
+            <div class="cart-loyalty-top">
+              <div>
+                <strong>بطاقة أكواب واف</strong>
+                <div style="color:var(--muted);">جوالك: <span class="num" dir="ltr">${escapeHtml(localPhone)}</span> • رصيدك <span class="num">${acc.stamps}/${target}</span></div>
+              </div>
+              <button type="button" id="cartLoyaltyManageBtn" class="quick-note-chip">عرض البطاقة</button>
+            </div>
+            ${redeemBox}
+          </div>
+        `;
+      }
+      return `
+        <div class="cart-loyalty-box">
+          <button type="button" id="cartLoyaltyConnectBtn" class="cart-loyalty-connect-btn">
+            <span>☕ سجّل برقم جوالك لحساب أكوابك (5 أكواب كبيرة والسادس مجاناً)</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function translateLoyaltyError(err) {
+      const msg = String((err && (err.message || err.msg || err.error_description)) || err || '').toLowerCase();
+      if (msg.includes('invalid_phone')) return 'أدخل رقم جوال سعودي صحيح يبدأ بـ 05 (10 أرقام).';
+      if (msg.includes('wrong_customer_pin')) return 'الرمز السري غير صحيح. إذا نسيته اطلب من الكاشير إعادة تعيينه.';
+      if (msg.includes('invalid_customer_pin')) return 'أدخل رمزاً سرياً من 4 إلى 6 أرقام فقط.';
+      if (msg.includes('invalid_session')) return 'انتهت الجلسة، سجل دخولك برقم الجوال والرمز السري.';
+      if (msg.includes('waf_customer_auth') || msg.includes('waf_customer_me') || msg.includes('could not find the function')) {
+        return 'يرجى تشغيل ملف الترقية supabase-wallet-upgrade.sql في Supabase لتفعيل النظام.';
+      }
+      return 'تعذّر الاتصال بخدمة الولاء حالياً، حاول مرة أخرى.';
+    }
+
+    function applyLoyaltyPayload(data) {
+      if (!data || !data.account) return;
+      loyaltyState.stampsTarget = Number(data.stamps_target || 5);
+      loyaltyState.account = data.account;
+      loyaltyState.transactions = Array.isArray(data.transactions) ? data.transactions : [];
+      if (data.session_token) {
+        saveLoyaltyToken(data.session_token);
+      }
+      if (data.account.customer_name && !customerName.trim()) {
+        saveCustomerName(data.account.customer_name);
+      }
+      if ((data.account.free_cups || 0) <= 0) {
+        loyaltyState.useFreeCupInOrder = false;
+      }
+      updateHeroLoyaltyUI();
+      if (activeSheetId === 'cartSheet') renderCartSheet();
+    }
+
+    async function syncMyLoyalty() {
+      if (!supabaseClient) return null;
+      const token = getSavedLoyaltyToken();
+      if (!token) return null;
+      const { data, error } = await supabaseClient.rpc('waf_customer_me', {
+        p_token: token
+      });
+      if (error) {
+        const msg = String(error.message || '').toLowerCase();
+        if (msg.includes('invalid_session')) {
+          saveLoyaltyToken('');
+          loyaltyState.account = null;
+          loyaltyState.transactions = [];
+          loyaltyState.useFreeCupInOrder = false;
+          updateHeroLoyaltyUI();
+          return null;
+        }
+        throw error;
+      }
+      applyLoyaltyPayload(data);
+      return data;
+    }
+
+    function formatLoyaltyTxDate(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('ar-SA', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch {
+        return '';
+      }
+    }
+
+    function renderLoyaltySheet() {
+      const body = document.getElementById('loyaltySheetBody');
+      if (!body) return;
+
+      const ruleHtml = `
+        <div class="loyalty-rule-note">
+          <strong>نظام أكواب واف:</strong> يُحتسب كل <strong>كوب حجم كبير = 1 كوب</strong> في بطاقتك، وعند إكمال <strong>5 أكواب</strong> تحصل على <strong>الكوب السادس مجاناً</strong> في الفرع.
+        </div>
+      `;
+
+      if (!loyaltyState.configured) {
+        body.innerHTML = `
+          ${ruleHtml}
+          <div class="loyalty-rule-note" style="border-color:var(--line-strong);color:var(--ink);">
+            <strong>الخدمة قيد التفعيل:</strong> أضف رابط مشروع Supabase والمفتاح في ملف <code>supabase-config.js</code>.
+          </div>
+        `;
+        return;
+      }
+
+      const errHtml = loyaltyState.errorMsg
+        ? `<div class="field-error" style="margin:0;">${escapeHtml(loyaltyState.errorMsg)}</div>`
+        : '';
+
+      if (loyaltyState.account) {
+        const acc = loyaltyState.account;
+        const target = loyaltyState.stampsTarget || 5;
+        const stamps = Number(acc.stamps || 0);
+        const freeCups = Number(acc.free_cups || 0);
+        const localPhone = formatLocalSaudiPhone(acc.phone);
+        const qrMarkup = buildLoyaltyQrMarkup(`WAF:${localPhone}`, localPhone);
+        const walletBase = String(loyaltyCfg.WALLET_API_URL || '').trim().replace(/\/+$/, '');
+        const hasWalletPass = Boolean(walletBase && acc.pass_serial && acc.pass_auth_token);
+        const walletPassUrl = hasWalletPass
+          ? `${walletBase}/api/pass?serial=${encodeURIComponent(acc.pass_serial)}&token=${encodeURIComponent(acc.pass_auth_token)}`
+          : '';
+
+        const slotsHtml = Array.from({ length: target }, (_, i) => {
+          const filled = i < stamps;
+          return `
+            <div class="stamp-slot ${filled ? 'is-filled' : ''}" aria-label="كوب ${i + 1} ${filled ? 'مكتمل' : 'متبقي'}">
+              ${filled
+                ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+                : `<span class="num">${i + 1}</span>`}
+            </div>
+          `;
+        }).join('') + `
+          <div class="stamp-slot is-reward ${freeCups > 0 ? 'is-unlocked' : ''}" aria-label="الكوب السادس مجاناً">
+            <span>السادس<br/>مجاناً</span>
+          </div>
+        `;
+
+        const txHtml = loyaltyState.transactions.length
+          ? loyaltyState.transactions.map((tx) => {
+              const isRedeem = tx.tx_type === 'redeem';
+              const label = isRedeem
+                ? 'استبدال كوب مجاني'
+                : `إضافة ${tx.cups_delta} ${tx.cups_delta === 1 ? 'كوب كبير' : 'أكواب كبيرة'}`;
+              const badge = isRedeem ? '🎁 -1 مجاني' : `+${tx.cups_delta} كوب`;
+              return `
+                <div class="loyalty-tx-row">
+                  <div>
+                    <strong>${escapeHtml(label)}</strong>
+                    <small>${escapeHtml(formatLoyaltyTxDate(tx.created_at))}${tx.note ? ' • ' + escapeHtml(tx.note) : ''}</small>
+                  </div>
+                  <span class="loyalty-tx-badge ${isRedeem ? 'is-redeem' : ''}">${escapeHtml(badge)}</span>
+                </div>
+              `;
+            }).join('')
+          : '<div class="loyalty-rule-note">لا توجد حركات مسجّلة حتى الآن — اعرض رمز QR هذا للكاشير مع طلبك لإضافة أول كوب كبير.</div>';
+
+        const walletBtnHtml = hasWalletPass
+          ? `
+            <a id="loyaltyAppleWalletBtn" class="wallet-add-btn" href="${escapeHtml(walletPassUrl)}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M16 14h2"/></svg>
+              <span>أضف البطاقة إلى Apple Wallet</span>
+            </a>
+          `
+          : `
+            <button type="button" id="loyaltyWalletPendingBtn" class="wallet-add-btn is-pending">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M16 14h2"/></svg>
+              <span>إضافة إلى Apple Wallet (بانتظار اعتماد أبل)</span>
+            </button>
+          `;
+
+        body.innerHTML = `
+          <div class="loyalty-card-visual">
+            <div class="loyalty-card-head">
+              <div class="loyalty-card-brand">
+                <strong>${escapeHtml(acc.customer_name || 'بطاقة أكواب واف')}</strong>
+                <span class="num" dir="ltr">${escapeHtml(localPhone)}</span>
+              </div>
+              <span class="loyalty-free-badge ${freeCups > 0 ? 'is-ready' : ''}">
+                ${freeCups > 0 ? `🎁 ${freeCups} كوب مجاني` : `${stamps} / ${target} أكواب`}
+              </span>
+            </div>
+            <div class="loyalty-stamps-grid">${slotsHtml}</div>
+            <div class="loyalty-qr-wrap">
+              <div class="loyalty-qr-box" aria-label="رمز QR لبطاقة ولاء ${escapeHtml(localPhone)}">${qrMarkup}</div>
+              <div class="loyalty-qr-caption">اعرض هذا الكود للكاشير عند الطلب لإضافة أو استبدال كوبك</div>
+            </div>
+            <div class="loyalty-card-foot">
+              <span>إجمالي الأكواب: <strong class="num">${acc.total_cups || 0}</strong></span>
+              <span>المستبدلة مجاناً: <strong class="num">${acc.total_redeemed || 0}</strong></span>
+            </div>
+          </div>
+
+          ${walletBtnHtml}
+
+          ${freeCups > 0 ? `
+            <label class="cart-redeem-row">
+              <span>🎁 تجهيز كوب مجاني لاستبداله في طلبي</span>
+              <input id="sheetRedeemFreeToggle" type="checkbox" ${loyaltyState.useFreeCupInOrder ? 'checked' : ''} />
+            </label>
+          ` : ''}
+
+          ${ruleHtml}
+
+          <div class="loyalty-actions-row">
+            <button type="button" id="loyaltyRefreshBtn" class="btn-secondary" ${loyaltyState.loading ? 'disabled' : ''}>
+              ${loyaltyState.loading ? 'جاري التحديث...' : 'تحديث الرصيد'}
+            </button>
+            <button type="button" id="loyaltyLogoutBtn" class="btn-secondary">تسجيل الخروج</button>
+          </div>
+
+          <div>
+            <h3 class="option-group-title" style="margin-bottom:8px;">آخر الحركات</h3>
+            <div class="loyalty-tx-list">${txHtml}</div>
+          </div>
+        `;
+
+        const walletPendingBtn = document.getElementById('loyaltyWalletPendingBtn');
+        if (walletPendingBtn) {
+          walletPendingBtn.addEventListener('click', () => {
+            showToast('بطاقة Apple Wallet قيد التفعيل فور اعتماد شهادة أبل — يمكنك استخدام QR البطاقة الآن عند الكاشير ☕');
+          });
+        }
+
+        const redeemToggle = document.getElementById('sheetRedeemFreeToggle');
+        if (redeemToggle) {
+          redeemToggle.addEventListener('change', () => {
+            loyaltyState.useFreeCupInOrder = redeemToggle.checked;
+            if (activeSheetId === 'cartSheet') renderCartSheet();
+          });
+        }
+
+        document.getElementById('loyaltyRefreshBtn').addEventListener('click', async () => {
+          loyaltyState.loading = true;
+          renderLoyaltySheet();
+          try {
+            await syncMyLoyalty();
+            showToast('تم تحديث رصيد الأكواب');
+          } catch (e) {
+            showToast(translateLoyaltyError(e));
+          } finally {
+            loyaltyState.loading = false;
+            renderLoyaltySheet();
+          }
+        });
+
+        document.getElementById('loyaltyLogoutBtn').addEventListener('click', () => {
+          saveLoyaltyToken('');
+          loyaltyState.account = null;
+          loyaltyState.transactions = [];
+          loyaltyState.useFreeCupInOrder = false;
+          loyaltyState.errorMsg = '';
+          updateHeroLoyaltyUI();
+          renderLoyaltySheet();
+          showToast('تم تسجيل الخروج من بطاقة الولاء');
+        });
+        return;
+      }
+
+      // شاشة التسجيل أو الدخول المجاني: رقم الجوال + رمز سري من 4 أرقام
+      body.innerHTML = `
+        ${ruleHtml}
+        <div>
+          <label for="loyaltyNameInput" class="field-label">الاسم <span class="option-hint">(يُحفظ لطلباتك)</span></label>
+          <input id="loyaltyNameInput" type="text" maxlength="60" class="field-input" placeholder="مثال: محمد" value="${escapeHtml(loyaltyState.pendingName || customerName)}" autocomplete="name" />
+        </div>
+        <div>
+          <label for="loyaltyPhoneInput" class="field-label">رقم الجوال السعودي <span style="color:var(--crema-text);">*</span></label>
+          <input id="loyaltyPhoneInput" type="tel" inputmode="tel" dir="ltr" maxlength="16" class="field-input" placeholder="05XXXXXXXX" value="${escapeHtml(loyaltyState.pendingPhoneLocal)}" autocomplete="tel" />
+        </div>
+        <div>
+          <label for="loyaltyPinInput" class="field-label">الرمز السري للبطاقة (4 أرقام) <span style="color:var(--crema-text);">*</span></label>
+          <input id="loyaltyPinInput" type="password" inputmode="numeric" dir="ltr" maxlength="6" class="field-input otp-input" placeholder="••••" autocomplete="current-password" />
+          <p class="option-hint" style="margin:6px 0 0;line-height:1.5;">أول مرة؟ اختر أي 4 أرقام تحفظها، وإذا نسيتها يقدر الكاشير يصفرها لك في الفرع.</p>
+        </div>
+        ${errHtml}
+        <button type="button" id="loyaltyAuthSubmitBtn" class="btn-primary" ${loyaltyState.loading ? 'disabled' : ''}>
+          ${loyaltyState.loading ? 'جاري فتح البطاقة...' : 'فتح / تفعيل بطاقة الأكواب'}
+        </button>
+      `;
+
+      const submitAuth = async () => {
+        const nameVal = (document.getElementById('loyaltyNameInput').value || '').trim();
+        const rawPhone = document.getElementById('loyaltyPhoneInput').value;
+        const pinVal = (document.getElementById('loyaltyPinInput').value || '').replace(/\D+/g, '');
+        const parsed = normalizeSaudiPhone(rawPhone);
+        loyaltyState.pendingName = nameVal;
+        loyaltyState.pendingPhoneLocal = rawPhone.trim();
+
+        if (!parsed) {
+          loyaltyState.errorMsg = 'أدخل رقم جوال سعودي صحيح يبدأ بـ 05 (10 أرقام).';
+          renderLoyaltySheet();
+          return;
+        }
+        if (!/^\d{4,6}$/.test(pinVal)) {
+          loyaltyState.errorMsg = 'أدخل رمزاً سرياً مكوناً من 4 إلى 6 أرقام.';
+          renderLoyaltySheet();
+          return;
+        }
+
+        loyaltyState.pendingPhoneLocal = parsed.local;
+        loyaltyState.loading = true;
+        loyaltyState.errorMsg = '';
+        renderLoyaltySheet();
+
+        try {
+          const { data, error } = await supabaseClient.rpc('waf_customer_auth', {
+            p_phone: parsed.e164,
+            p_pin: pinVal,
+            p_name: nameVal || null
+          });
+          if (error) throw error;
+          applyLoyaltyPayload(data);
+          showToast('تم تفعيل بطاقة أكواب واف بنجاح ☕');
+        } catch (e) {
+          loyaltyState.errorMsg = translateLoyaltyError(e);
+        } finally {
+          loyaltyState.loading = false;
+          renderLoyaltySheet();
+        }
+      };
+
+      document.getElementById('loyaltyAuthSubmitBtn').addEventListener('click', submitAuth);
+      document.getElementById('loyaltyPinInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') submitAuth();
+      });
+    }
+
+    function openLoyaltySheet() {
+      loyaltyState.errorMsg = '';
+      if (loyaltyState.account) {
+        syncMyLoyalty().catch(() => {});
+      }
+      renderLoyaltySheet();
+      openSheet('loyaltySheet');
+    }
+
+    function initLoyalty() {
+      const url = String(loyaltyCfg.URL || '').trim();
+      const key = String(loyaltyCfg.ANON_KEY || '').trim();
+      if (!url || !key || !window.supabase || typeof window.supabase.createClient !== 'function') {
+        loyaltyState.configured = false;
+        updateHeroLoyaltyUI();
+        return;
+      }
+
+      loyaltyState.configured = true;
+      supabaseClient = window.supabase.createClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false }
+      });
+
+      if (getSavedLoyaltyToken()) {
+        syncMyLoyalty().catch(() => {});
+      }
+
+      updateHeroLoyaltyUI();
+    }
 
     // =========================================================================
     // MOTION HELPERS («السَّكْب»)
@@ -7244,14 +8192,8 @@
       cards.forEach((c) => revealObserver.observe(c));
     }
 
-    function positionCategoryIndicator(tabEl) {
-      const nav = document.getElementById('catNav');
-      const ind = document.getElementById('catIndicator');
-      if (!nav || !ind || !tabEl) return;
-      nav.classList.add('has-indicator');
-      ind.style.width = `${tabEl.offsetWidth}px`;
-      ind.style.transform = `translateX(${tabEl.offsetLeft}px)`;
-      ind.style.opacity = '1';
+    function positionCategoryIndicator() {
+      // Static pill styling on .cat-tab[aria-selected="true"] avoids RTL overflow overlap
     }
 
     function initCategoryIndicator() {
@@ -7413,6 +8355,7 @@
       initHeaderSentinel();
       initSteamPause();
       initPWA();
+      initLoyalty();
       window.addEventListener('resize', initCategoryIndicator, { passive: true });
 
       // Handle PWA shortcut (?action=cart)

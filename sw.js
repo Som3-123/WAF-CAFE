@@ -1,8 +1,9 @@
 /* WAF CAFÉ — Mobile PWA Service Worker */
-const CACHE_NAME = 'waf-cafe-v2';
+const CACHE_NAME = 'waf-cafe-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './supabase-config.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -38,8 +39,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML navigation so menu/price updates appear right away
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+  // Network-first for HTML navigation, cashier.html, and supabase-config.js
+  if (
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('/supabase-config.js') ||
+    url.pathname.endsWith('/')
+  ) {
     event.respondWith(
       fetch(req)
         .then((res) => {
