@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>كاشير واف | نظام أكواب الولاء</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F8F4EE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#170A0D" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F4EE;
+      --paper: #FFFFFF;
+      --bg-sunken: #EFE7DD;
+      --ink: #54212A;
+      --ink-2: #3A141B;
+      --muted: #765B60;
+      --line: #E6DBD0;
+      --line-strong: #B49A85;
+      --crema: #DECBB7;
+      --crema-text: #845938;
+      --crema-soft: #F4EAE0;
+      --open: #0F6B35;
+      --open-soft: #E8F3EC;
+      --danger: #B42318;
+      --danger-soft: #FBEDEB;
+      --on-ink: #FAF5EF;
+      --shadow-sm: 0 4px 16px rgba(84, 33, 42, .08);
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --font-display: 'Jost', 'Noto Kufi Arabic', system-ui, sans-serif;
+      --font-body: 'Jost', 'Readex Pro', system-ui, sans-serif;
+      --font-latin: 'Jost', system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #170A0D;
+        --paper: #231014;
+        --bg-sunken: #2E151B;
+        --ink: #F2E7DC;
+        --ink-2: #FFFFFF;
+        --muted: #C5ABA0;
+        --line: #3E1F26;
+        --line-strong: #6A3C45;
+        --crema: #DECBB7;
+        --crema-text: #DECBB7;
+        --crema-soft: #351920;
+        --open: #6FD08C;
+        --open-soft: #12261A;
+        --danger: #FF8A80;
+        --danger-soft: #2B1513;
+        --on-ink: #3D161D;
+        --shadow-sm: none;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      padding: 0;
+    }
+
+    .num {
+      font-family: var(--font-latin);
+      font-variant-numeric: tabular-nums lining-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .logo-dark { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .logo-light { display: none; }
+      .logo-dark { display: block; }
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 640px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background-color: var(--paper);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-outline[hidden] { display: none; }
+
+    .wrap {
+      max-width: 640px;
+      margin-inline: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card[hidden] { display: none; }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+
+    .setup-banner {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--danger);
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .setup-banner[hidden] { display: none; }
+
+    .pin-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .pin-hero img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      object-fit: cover;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background-color: var(--paper);
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .field-input:focus {
+      outline: none;
+      border: 2px solid var(--ink);
+    }
+
+    .pin-input {
+      text-align: center;
+      letter-spacing: 0.4em;
+      font-size: 1.4rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--ink);
+      color: var(--on-ink);
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-redeem {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--open);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-redeem:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-redeem.is-confirming {
+      background-color: var(--danger);
+    }
+
+    .btn-qr-scan {
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--line-strong);
+      background-color: var(--crema-soft);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .qr-scanner-box {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-strong);
+      background-color: #000000;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .qr-scanner-box[hidden] { display: none; }
+
+    #qrReader {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .btn-reset-pin {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-reset-pin.is-confirming {
+      border-color: var(--danger);
+      background-color: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-reset-pin:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .search-row .field-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-row .btn-search {
+      width: auto;
+      min-width: 86px;
+      padding-inline: 16px;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .error-msg[hidden] { display: none; }
+
+    .customer-banner {
+      background: linear-gradient(145deg, #54212A 0%, #3A141B 100%);
+      color: #FAF5EF;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .customer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .customer-top strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .customer-top span {
+      font-size: 0.85rem;
+      color: #DECBB7;
+    }
+
+    .free-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: rgba(222, 203, 183, .16);
+      border: 1px solid rgba(222, 203, 183, .36);
+      color: #DECBB7;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .free-pill.is-ready {
+      background-color: #0F6B35;
+      border-color: #6FD08C;
+      color: #FFFFFF;
+    }
+
+    .stamps-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stamp-dot {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(222, 203, 183, .45);
+      background-color: rgba(255, 255, 255, .05);
+      color: rgba(222, 203, 183, .75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .stamp-dot.is-filled {
+      border-style: solid;
+      border-color: #DECBB7;
+      background-color: #DECBB7;
+      color: #54212A;
+    }
+
+    .stamp-dot.is-free {
+      font-size: 0.66rem;
+      line-height: 1.15;
+      border-color: #DECBB7;
+      color: #DECBB7;
+    }
+
+    .stamp-dot.is-free.is-unlocked {
+      border-style: solid;
+      border-color: #6FD08C;
+      background-color: #0F6B35;
+      color: #FFFFFF;
+    }
+
+    .quick-chips {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .chip-btn.is-active {
+      background-color: var(--ink);
+      color: var(--on-ink);
+      border-color: var(--ink);
+    }
+
+    .stepper-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background-color: var(--paper);
+      color: var(--ink);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-val {
+      min-width: 34px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      font-size: 0.85rem;
+    }
+
+    .log-row strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .log-row small {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .log-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: var(--crema-soft);
+      color: var(--crema-text);
+      white-space: nowrap;
+    }
+
+    .log-badge.is-redeem {
+      background-color: var(--open-soft);
+      color: var(--open);
+    }
+
+    .toast-box {
+      position: fixed;
+      inset-inline: 16px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 90;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .toast-pill {
+      background-color: var(--ink);
+      color: var(--on-ink);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      max-width: min(92vw, 440px);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./assets/logo-burgundy.png" alt="شعار واف" class="logo-light" />
+        <img src="./assets/logo-beige.png" alt="شعار واف" class="logo-dark" />
+        <div>
+          <div class="brand-title">كاشير واف — نظام الأكواب</div>
+          <div class="brand-sub">5 أكواب كبيرة = السادس مجاناً</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="./" class="btn-outline">المنيو</a>
+        <button type="button" id="lockBtn" class="btn-outline" hidden>قفل</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="setupBanner" class="setup-banner" hidden>
+      <strong>الربط مع Supabase غير مكتمل:</strong> يرجى إضافة <code>URL</code> و<code>ANON_KEY</code> في ملف <code>supabase-config.js</code> وتنفيذ <code>supabase-setup.sql</code> أولاً.
+    </div>
+
+    <!-- شاشة دخول الكاشير بالرقم السري -->
+    <section id="pinCard" class="card">
+      <div class="pin-hero">
+        <img src="./assets/logo-burgundy.png" alt="شعار واف" class="logo-light" />
+        <img src="./assets/logo-beige.png" alt="شعار واف" class="logo-dark" />
+        <h1 class="card-title">تسجيل دخول الكاشير</h1>
+        <p style="margin:0;color:var(--muted);font-size:0.86rem;">أدخل الرقم السري المعتمد في الفرع لإضافة أو استبدال أكواب الولاء.</p>
+      </div>
+      <div>
+        <label for="pinInput" class="field-label">الرقم السري للكاشير</label>
+        <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="20" class="field-input pin-input" placeholder="••••" />
+      </div>
+      <div id="pinError" class="error-msg" hidden></div>
+      <button type="button" id="pinSubmitBtn" class="btn-primary">دخول الكاشير</button>
+    </section>
+
+    <!-- مساحة عمل الكاشير -->
+    <section id="workspaceSection" hidden style="display:flex;flex-direction:column;gap:14px;">
+      <!-- البحث برقم الجوال أو مسح QR -->
+      <div class="card">
+        <h2 class="card-title">البحث برقم الجوال أو مسح QR</h2>
+        <div class="search-row">
+          <input id="phoneSearchInput" type="tel" inputmode="tel" dir="ltr" maxlength="16" class="field-input" placeholder="05XXXXXXXX" />
+          <button type="button" id="phoneSearchBtn" class="btn-primary btn-search">بحث</button>
+          <button type="button" id="phoneClearBtn" class="btn-outline">مسح</button>
+        </div>
+        <button type="button" id="qrScanToggleBtn" class="btn-qr-scan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM21 14v.01M14 21v.01"/></svg>
+          <span>مسح QR بطاقة العميل بالكاميرا</span>
+        </button>
+        <div id="qrScannerWrap" class="qr-scanner-box" hidden>
+          <div id="qrReader"></div>
+          <button type="button" id="qrScanCloseBtn" class="btn-outline" style="width:100%;">إغلاق الكاميرا</button>
+        </div>
+        <div id="lookupError" class="error-msg" hidden></div>
+      </div>
+
+      <!-- بطاقة العميل والتحكم بالأكواب -->
+      <div id="customerCard" class="card" hidden>
+        <div class="customer-banner">
+          <div class="customer-top">
+            <div>
+              <strong id="custDisplayName">عميل واف</strong>
+              <span id="custDisplayPhone" class="num" dir="ltr">0500000000</span>
+            </div>
+            <span id="custFreePill" class="free-pill">0 مجاني</span>
+          </div>
+          <div id="custStampsRow" class="stamps-row"></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#DECBB7;">
+            <span>إجمالي الأكواب: <strong id="custTotalCups" class="num">0</strong></span>
+            <span>المستبدلة: <strong id="custTotalRedeemed" class="num">0</strong></span>
+          </div>
+        </div>
+
+        <div id="newCustomerNameWrap">
+          <label for="custNameInput" class="field-label">اسم العميل <span style="color:var(--muted);font-weight:400;font-size:0.78rem;">(اختياري)</span></label>
+          <input id="custNameInput" type="text" maxlength="60" class="field-input" placeholder="مثال: أحمد" />
+        </div>
+
+        <div>
+          <span class="field-label">إضافة أكواب حجم كبير</span>
+          <div class="quick-chips" id="cupsQuickChips">
+            <button type="button" class="chip-btn is-active" data-cups="1">+1 كوب</button>
+            <button type="button" class="chip-btn" data-cups="2">+2 كوب</button>
+            <button type="button" class="chip-btn" data-cups="3">+3 أكواب</button>
+            <button type="button" class="chip-btn" data-cups="5">+5 أكواب</button>
+          </div>
+        </div>
+
+        <div class="stepper-wrap">
+          <span style="font-size:0.88rem;font-weight:600;">العدد المحدد:</span>
+          <div class="stepper">
+            <button type="button" id="cupsDecBtn" class="step-btn" aria-label="إنقاص العدد">-</button>
+            <span id="cupsCountVal" class="step-val num">1</span>
+            <button type="button" id="cupsIncBtn" class="step-btn" aria-label="زيادة العدد">+</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="opNoteInput" class="field-label">ملاحظة العملية <span style="color:var(--muted);font-weight:400;font-size:0.78rem;">(اختياري)</span></label>
+          <input id="opNoteInput" type="text" maxlength="100" class="field-input" placeholder="مثال: قهوة اليوم كبير / آيس لاتيه" />
+        </div>
+
+        <button type="button" id="addCupsBtn" class="btn-primary">إضافة الأكواب للعميل</button>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:2px 0;" />
+
+        <button type="button" id="redeemCupBtn" class="btn-redeem" disabled>استبدال كوب مجاني (السادس مجاناً)</button>
+        <button type="button" id="resetCustPinBtn" class="btn-reset-pin" disabled>إعادة تعيين رمز العميل (إذا نسيه)</button>
+      </div>
+
+      <!-- سجل آخر العمليات -->
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <h2 class="card-title">آخر حركات الفرع</h2>
+          <button type="button" id="refreshLogsBtn" class="btn-outline">تحديث</button>
+        </div>
+        <div id="recentLogsList" class="log-list">
+          <div style="color:var(--muted);font-size:0.86rem;">لا توجد حركات مسجّلة بعد.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastBox" class="toast-box" aria-live="polite"></div>
+
+  <script src="./supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (() => {
+      const cfg = window.WAF_SUPABASE_CONFIG || {};
+      const PIN_SESSION_KEY = 'waf_cashier_pin_session_v1';
+      let db = null;
+      let activePin = '';
+      let activePhoneE164 = '';
+      let activeAccount = null;
+      let stampsTarget = Number(cfg.STAMPS_TARGET) || 5;
+      let selectedCups = 1;
+      let redeemArmed = false;
+      let redeemArmTimer = null;
+      let resetPinArmed = false;
+      let resetPinArmTimer = null;
+      let qrScanner = null;
+      let qrScanning = false;
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normalizeSaudiPhone(raw) {
+        const cleaned = String(raw || '').trim().replace(/^WAF:/i, '');
+        let d = cleaned.replace(/\D+/g, '');
+        if (d.startsWith('00966')) d = d.slice(5);
+        else if (d.startsWith('966')) d = d.slice(3);
+        else if (d.startsWith('05')) d = d.slice(1);
+        if (d.length !== 9 || !d.startsWith('5')) return null;
+        return { e164: `+966${d}`, local: `0${d}` };
+      }
+
+      function toLocalPhone(raw) {
+        const p = normalizeSaudiPhone(raw);
+        return p ? p.local : String(raw || '');
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        if (!box) return;
+        const pill = document.createElement('div');
+        pill.className = 'toast-pill';
+        pill.textContent = msg;
+        box.innerHTML = '';
+        box.appendChild(pill);
+        setTimeout(() => {
+          if (pill.parentNode) pill.remove();
+        }, 2800);
+      }
+
+      function formatTime(iso) {
+        try {
+          return new Date(iso).toLocaleString('ar-SA', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        } catch {
+          return '';
+        }
+      }
+
+      function setError(id, msg) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = msg || '';
+        el.hidden = !msg;
+      }
+
+      function syncCupsUI() {
+        document.getElementById('cupsCountVal').textContent = String(selectedCups);
+        document.querySelectorAll('#cupsQuickChips .chip-btn').forEach((b) => {
+          b.classList.toggle('is-active', Number(b.dataset.cups) === selectedCups);
+        });
+        document.getElementById('addCupsBtn').textContent =
+          selectedCups === 1 ? 'إضافة 1 كوب كبير للعميل' : `إضافة ${selectedCups} أكواب كبيرة للعميل`;
+      }
+
+      function resetRedeemConfirm() {
+        redeemArmed = false;
+        clearTimeout(redeemArmTimer);
+        const btn = document.getElementById('redeemCupBtn');
+        if (!btn) return;
+        btn.classList.remove('is-confirming');
+        const freeCups = activeAccount ? Number(activeAccount.free_cups || 0) : 0;
+        btn.disabled = freeCups < 1;
+        btn.textContent = freeCups > 0
+          ? `🎁 استبدال كوب مجاني (متاح: ${freeCups})`
+          : 'استبدال كوب مجاني (لا يوجد رصيد مجاني)';
+      }
+
+      function resetPinBtnState() {
+        resetPinArmed = false;
+        clearTimeout(resetPinArmTimer);
+        const btn = document.getElementById('resetCustPinBtn');
+        if (!btn) return;
+        btn.classList.remove('is-confirming');
+        const hasPin = Boolean(activeAccount && activeAccount.has_customer_pin);
+        btn.disabled = !hasPin;
+        btn.textContent = hasPin
+          ? 'إعادة تعيين رمز العميل (إذا نسيه)'
+          : 'العميل لم يضبط رمزاً سرياً بعد';
+      }
+
+      function notifyWalletPassUpdate(serial) {
+        const walletBase = String(cfg.WALLET_API_URL || '').trim().replace(/\/+$/, '');
+        if (!walletBase || !serial || !activePin) return;
+        fetch(`${walletBase}/api/push`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin: activePin, serial })
+        }).catch(() => {});
+      }
+
+      async function stopQrScanner() {
+        const wrap = document.getElementById('qrScannerWrap');
+        if (wrap) wrap.hidden = true;
+        if (qrScanner && qrScanning) {
+          try { await qrScanner.stop(); } catch {}
+          try { await qrScanner.clear(); } catch {}
+        }
+        qrScanning = false;
+      }
+
+      async function startQrScanner() {
+        if (!window.Html5Qrcode) {
+          setError('lookupError', 'مكتبة مسح الكود غير متاحة حالياً، تأكد من الاتصال بالإنترنت.');
+          return;
+        }
+        if (qrScanning) {
+          await stopQrScanner();
+          return;
+        }
+        setError('lookupError', '');
+        const wrap = document.getElementById('qrScannerWrap');
+        wrap.hidden = false;
+        qrScanner = new window.Html5Qrcode('qrReader');
+        qrScanning = true;
+        try {
+          await qrScanner.start(
+            { facingMode: 'environment' },
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            async (decodedText) => {
+              const parsed = normalizeSaudiPhone(decodedText);
+              if (!parsed) return;
+              await stopQrScanner();
+              document.getElementById('phoneSearchInput').value = parsed.local;
+              await lookupCustomer();
+              showToast(`تمت قراءة بطاقة العميل ${parsed.local} ✓`);
+            },
+            () => {}
+          );
+        } catch {
+          await stopQrScanner();
+          setError('lookupError', 'تعذّر فتح الكاميرا. اسمح للمتصفح بالكاميرا أو ابحث برقم الجوال.');
+        }
+      }
+
+      function renderCustomerCard() {
+        const card = document.getElementById('customerCard');
+        if (!activePhoneE164) {
+          card.hidden = true;
+          return;
+        }
+        card.hidden = false;
+
+        const acc = activeAccount || {
+          phone: activePhoneE164,
+          customer_name: '',
+          stamps: 0,
+          free_cups: 0,
+          total_cups: 0,
+          total_redeemed: 0
+        };
+
+        const stamps = Number(acc.stamps || 0);
+        const freeCups = Number(acc.free_cups || 0);
+
+        document.getElementById('custDisplayName').textContent = acc.customer_name || 'عميل جديد';
+        document.getElementById('custDisplayPhone').textContent = toLocalPhone(acc.phone || activePhoneE164);
+        document.getElementById('custTotalCups').textContent = String(acc.total_cups || 0);
+        document.getElementById('custTotalRedeemed').textContent = String(acc.total_redeemed || 0);
+        document.getElementById('custNameInput').value = acc.customer_name || '';
+
+        const freePill = document.getElementById('custFreePill');
+        freePill.classList.toggle('is-ready', freeCups > 0);
+        freePill.textContent = freeCups > 0 ? `🎁 ${freeCups} مجاني` : `${stamps} / ${stampsTarget}`;
+
+        const row = document.getElementById('custStampsRow');
+        row.innerHTML = Array.from({ length: stampsTarget }, (_, i) => {
+          const filled = i < stamps;
+          return `<div class="stamp-dot ${filled ? 'is-filled' : ''}">${filled ? '✓' : (i + 1)}</div>`;
+        }).join('') + `<div class="stamp-dot is-free ${freeCups > 0 ? 'is-unlocked' : ''}">السادس<br/>مجاناً</div>`;
+
+        resetRedeemConfirm();
+        resetPinBtnState();
+      }
+
+      async function loadRecentLogs() {
+        if (!db || !activePin) return;
+        const { data, error } = await db.rpc('waf_cashier_recent_logs', {
+          p_pin: activePin,
+          p_limit: 20
+        });
+        if (error) return;
+        const list = document.getElementById('recentLogsList');
+        const logs = Array.isArray(data) ? data : [];
+        if (!logs.length) {
+          list.innerHTML = '<div style="color:var(--muted);font-size:0.86rem;">لا توجد حركات مسجّلة بعد.</div>';
+          return;
+        }
+        list.innerHTML = logs.map((tx) => {
+          const isRedeem = tx.tx_type === 'redeem';
+          const badge = isRedeem ? '🎁 استبدال مجاني' : `+${tx.cups_delta} كوب`;
+          return `
+            <div class="log-row">
+              <div>
+                <strong>${escapeHtml(tx.customer_name || 'عميل واف')} • <span class="num" dir="ltr">${escapeHtml(toLocalPhone(tx.phone))}</span></strong>
+                <small>${escapeHtml(formatTime(tx.created_at))}${tx.note ? ' • ' + escapeHtml(tx.note) : ''}</small>
+              </div>
+              <span class="log-badge ${isRedeem ? 'is-redeem' : ''}">${escapeHtml(badge)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function verifyAndUnlock(pin, silent = false) {
+        if (!db) return;
+        setError('pinError', '');
+        const btn = document.getElementById('pinSubmitBtn');
+        btn.disabled = true;
+        try {
+          const { data, error } = await db.rpc('waf_cashier_verify_pin', { p_pin: pin });
+          if (error) throw error;
+          activePin = pin;
+          stampsTarget = Number((data && data.stamps_target) || cfg.STAMPS_TARGET || 5);
+          try { sessionStorage.setItem(PIN_SESSION_KEY, pin); } catch {}
+          document.getElementById('pinCard').hidden = true;
+          document.getElementById('workspaceSection').hidden = false;
+          document.getElementById('lockBtn').hidden = false;
+          loadRecentLogs();
+          setTimeout(() => document.getElementById('phoneSearchInput').focus(), 80);
+        } catch {
+          try { sessionStorage.removeItem(PIN_SESSION_KEY); } catch {}
+          if (!silent) {
+            setError('pinError', 'الرقم السري غير صحيح، تأكد منه وحاول مرة أخرى.');
+          }
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function lookupCustomer() {
+        setError('lookupError', '');
+        const raw = document.getElementById('phoneSearchInput').value;
+        const parsed = normalizeSaudiPhone(raw);
+        if (!parsed) {
+          setError('lookupError', 'أدخل رقم جوال سعودي صحيح (مثال: 05XXXXXXXX).');
+          return;
+        }
+        document.getElementById('phoneSearchInput').value = parsed.local;
+        const btn = document.getElementById('phoneSearchBtn');
+        btn.disabled = true;
+        try {
+          const { data, error } = await db.rpc('waf_cashier_lookup', {
+            p_pin: activePin,
+            p_phone: parsed.e164
+          });
+          if (error) throw error;
+          activePhoneE164 = parsed.e164;
+          stampsTarget = Number((data && data.stamps_target) || stampsTarget);
+          activeAccount = data && data.exists ? data.account : null;
+          selectedCups = 1;
+          syncCupsUI();
+          renderCustomerCard();
+        } catch (err) {
+          setError('lookupError', 'تعذّر البحث عن العميل، تأكد من الاتصال بالإنترنت.');
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function addCupsToCustomer() {
+        if (!activePhoneE164 || !activePin) return;
+        const btn = document.getElementById('addCupsBtn');
+        btn.disabled = true;
+        try {
+          const nameVal = document.getElementById('custNameInput').value.trim();
+          const noteVal = document.getElementById('opNoteInput').value.trim();
+          const { data, error } = await db.rpc('waf_cashier_add_cups', {
+            p_pin: activePin,
+            p_phone: activePhoneE164,
+            p_cups: selectedCups,
+            p_customer_name: nameVal || null,
+            p_note: noteVal || null
+          });
+          if (error) throw error;
+          activeAccount = data.account;
+          stampsTarget = Number(data.stamps_target || stampsTarget);
+          document.getElementById('opNoteInput').value = '';
+          renderCustomerCard();
+          loadRecentLogs();
+          notifyWalletPassUpdate(activeAccount && activeAccount.pass_serial);
+          const unlocked = Number(data.unlocked_free_cups || 0);
+          showToast(
+            unlocked > 0
+              ? `تمت الإضافة! العميل حصل على ${unlocked} كوب مجاني 🎁`
+              : `تمت إضافة ${selectedCups} كوب للعميل بنجاح ✓`
+          );
+        } catch {
+          showToast('تعذّرت إضافة الأكواب، حاول مرة أخرى.');
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function redeemFreeCup() {
+        if (!activePhoneE164 || !activePin || !activeAccount || activeAccount.free_cups < 1) return;
+        const btn = document.getElementById('redeemCupBtn');
+        if (!redeemArmed) {
+          redeemArmed = true;
+          btn.classList.add('is-confirming');
+          btn.textContent = 'اضغط مرة أخرى لتأكيد استبدال 1 كوب مجاني';
+          redeemArmTimer = setTimeout(resetRedeemConfirm, 4500);
+          return;
+        }
+
+        clearTimeout(redeemArmTimer);
+        btn.disabled = true;
+        try {
+          const noteVal = document.getElementById('opNoteInput').value.trim();
+          const { data, error } = await db.rpc('waf_cashier_redeem_cup', {
+            p_pin: activePin,
+            p_phone: activePhoneE164,
+            p_note: noteVal || 'استبدال السادس مجاناً'
+          });
+          if (error) throw error;
+          activeAccount = data.account;
+          document.getElementById('opNoteInput').value = '';
+          renderCustomerCard();
+          loadRecentLogs();
+          notifyWalletPassUpdate(activeAccount && activeAccount.pass_serial);
+          showToast('تم استبدال الكوب المجاني بنجاح 🎁');
+        } catch {
+          showToast('تعذّر استبدال الكوب المجاني.');
+          resetRedeemConfirm();
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function resetCustomerPin() {
+        if (!activePhoneE164 || !activePin || !activeAccount || !activeAccount.has_customer_pin) return;
+        const btn = document.getElementById('resetCustPinBtn');
+        if (!resetPinArmed) {
+          resetPinArmed = true;
+          btn.classList.add('is-confirming');
+          btn.textContent = 'اضغط مرة أخرى لتأكيد تصفير رمز العميل';
+          resetPinArmTimer = setTimeout(resetPinBtnState, 4500);
+          return;
+        }
+        clearTimeout(resetPinArmTimer);
+        btn.disabled = true;
+        try {
+          const { error } = await db.rpc('waf_cashier_reset_customer_pin', {
+            p_pin: activePin,
+            p_phone: activePhoneE164
+          });
+          if (error) throw error;
+          activeAccount.has_customer_pin = false;
+          resetPinBtnState();
+          showToast('تم تصفير رمز العميل — يقدر يختار رمز جديد من جواله الآن ✓');
+        } catch {
+          showToast('تعذّر إعادة تعيين الرمز، حاول مرة أخرى.');
+          resetPinBtnState();
+        }
+      }
+
+      function lockTerminal() {
+        stopQrScanner();
+        activePin = '';
+        activePhoneE164 = '';
+        activeAccount = null;
+        try { sessionStorage.removeItem(PIN_SESSION_KEY); } catch {}
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinCard').hidden = false;
+        document.getElementById('workspaceSection').hidden = true;
+        document.getElementById('lockBtn').hidden = true;
+        document.getElementById('customerCard').hidden = true;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const url = String(cfg.URL || '').trim();
+        const key = String(cfg.ANON_KEY || '').trim();
+        if (!url || !key || !window.supabase || typeof window.supabase.createClient !== 'function') {
+          document.getElementById('setupBanner').hidden = false;
+          document.getElementById('pinSubmitBtn').disabled = true;
+          return;
+        }
+
+        db = window.supabase.createClient(url, key);
+
+        document.getElementById('pinSubmitBtn').addEventListener('click', () => {
+          verifyAndUnlock(document.getElementById('pinInput').value.trim());
+        });
+        document.getElementById('pinInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') verifyAndUnlock(document.getElementById('pinInput').value.trim());
+        });
+
+        document.getElementById('lockBtn').addEventListener('click', lockTerminal);
+        document.getElementById('phoneSearchBtn').addEventListener('click', lookupCustomer);
+        document.getElementById('phoneSearchInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') lookupCustomer();
+        });
+        document.getElementById('phoneClearBtn').addEventListener('click', () => {
+          document.getElementById('phoneSearchInput').value = '';
+          activePhoneE164 = '';
+          activeAccount = null;
+          setError('lookupError', '');
+          renderCustomerCard();
+          document.getElementById('phoneSearchInput').focus();
+        });
+
+        document.getElementById('cupsQuickChips').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-cups]');
+          if (!btn) return;
+          selectedCups = Number(btn.dataset.cups) || 1;
+          syncCupsUI();
+        });
+        document.getElementById('cupsDecBtn').addEventListener('click', () => {
+          selectedCups = Math.max(1, selectedCups - 1);
+          syncCupsUI();
+        });
+        document.getElementById('cupsIncBtn').addEventListener('click', () => {
+          selectedCups = Math.min(50, selectedCups + 1);
+          syncCupsUI();
+        });
+
+        document.getElementById('addCupsBtn').addEventListener('click', addCupsToCustomer);
+        document.getElementById('redeemCupBtn').addEventListener('click', redeemFreeCup);
+        document.getElementById('resetCustPinBtn').addEventListener('click', resetCustomerPin);
+        document.getElementById('qrScanToggleBtn').addEventListener('click', startQrScanner);
+        document.getElementById('qrScanCloseBtn').addEventListener('click', stopQrScanner);
+        document.getElementById('refreshLogsBtn').addEventListener('click', loadRecentLogs);
+
+        try {
+          const savedPin = sessionStorage.getItem(PIN_SESSION_KEY);
+          if (savedPin) verifyAndUnlock(savedPin, true);
+        } catch {}
+      });
+    })();
+  </script>
+</body>
+</html>
