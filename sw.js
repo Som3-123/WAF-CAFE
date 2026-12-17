@@ -1,5 +1,5 @@
 /* WAF CAFÉ — Mobile PWA Service Worker */
-const CACHE_NAME = 'waf-cafe-v17';
+const CACHE_NAME = 'waf-cafe-v18';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -8947,20 +8947,38 @@
     }
 
     async function loadCustomMenuItemsFromSupabase() {
-      if (!supabaseClient) return;
+      const url = String(loyaltyCfg.URL || '').trim().replace(/\/+$/, '');
+      const key = String(loyaltyCfg.ANON_KEY || '').trim();
+      if (!supabaseClient && (!url || !key)) return;
       try {
         let rows = null;
-        const rpcRes = await supabaseClient.rpc('waf_public_menu_items');
-        if (!rpcRes.error && Array.isArray(rpcRes.data)) {
-          rows = rpcRes.data;
-        } else {
-          const tableRes = await supabaseClient
-            .from('menu_items_custom')
-            .select('id, cat, name, description, price, img_data, available')
-            .eq('available', true)
-            .order('created_at', { ascending: true });
-          if (!tableRes.error && Array.isArray(tableRes.data)) {
-            rows = tableRes.data;
+        if (supabaseClient) {
+          const rpcRes = await supabaseClient.rpc('waf_public_menu_items');
+          if (!rpcRes.error && Array.isArray(rpcRes.data)) {
+            rows = rpcRes.data;
+          } else {
+            const tableRes = await supabaseClient
+              .from('menu_items_custom')
+              .select('id, cat, name, description, price, img_data, available')
+              .eq('available', true)
+              .order('created_at', { ascending: true });
+            if (!tableRes.error && Array.isArray(tableRes.data)) {
+              rows = tableRes.data;
+            }
+          }
+        }
+        if (!Array.isArray(rows) && url && key) {
+          const resp = await fetch(`${url}/rest/v1/rpc/waf_public_menu_items`, {
+            method: 'POST',
+            headers: {
+              'apikey': key,
+              'Content-Type': 'application/json'
+            },
+            body: '{}'
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (Array.isArray(data)) rows = data;
           }
         }
         if (!Array.isArray(rows) || !rows.length) return;
@@ -8968,9 +8986,11 @@
         rows.forEach((row) => {
           const customId = `custom-${row.id}`;
           if (MENU_ITEMS.some((m) => m.id === customId)) return;
+          const rawCat = String(row.cat || '').trim();
+          const normalizedCat = rawCat === 'desserts' ? 'dessert' : rawCat;
           MENU_ITEMS.push({
             id: customId,
-            cat: row.cat,
+            cat: normalizedCat,
             name: row.name,
             nameEn: '',
             desc: '',
@@ -8992,6 +9012,9 @@
     function initLoyalty() {
       const url = String(loyaltyCfg.URL || '').trim();
       const key = String(loyaltyCfg.ANON_KEY || '').trim();
+      if (url && key) {
+        loadCustomMenuItemsFromSupabase();
+      }
       if (!url || !key || !window.supabase || typeof window.supabase.createClient !== 'function') {
         loyaltyState.configured = false;
         updateHeroLoyaltyUI();
@@ -9002,8 +9025,6 @@
       supabaseClient = window.supabase.createClient(url, key, {
         auth: { persistSession: false, autoRefreshToken: false }
       });
-
-      loadCustomMenuItemsFromSupabase();
 
       if (getSavedLoyaltyToken()) {
         syncMyLoyalty().catch(() => {});
