@@ -1566,6 +1566,34 @@
       height: 18px;
     }
 
+    .stamp-cup-wrap {
+      position: relative;
+      width: 72%;
+      height: 78%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stamp-slot .stamp-cup-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stamp-cup-logo {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #DECBB7;
+      background-color: #54212A;
+    }
+
     .loyalty-card-foot {
       display: flex;
       align-items: center;
@@ -4262,6 +4290,206 @@
     }
 
     /* ======================================================================
+       UI MOMENTS MOTION SYSTEM (ui-moments: Spring, Odometer, Burst, Pebble, Shake)
+       ====================================================================== */
+    :root {
+      --ui-spring: cubic-bezier(.3, 1.45, .5, 1);
+      --ui-ease: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .stepper-btn {
+      transition: transform .35s var(--ui-spring), background-color .18s ease, border-color .18s ease;
+      touch-action: manipulation;
+    }
+
+    .stepper-btn:active {
+      transform: scale(.86);
+      transition-duration: .11s;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .add-btn,
+    .cat-tab,
+    .order-mode-btn,
+    .loyalty-hero-btn,
+    .wallet-add-btn,
+    .cat-sheet-btn,
+    .account-link-btn {
+      transition: transform .32s var(--ui-spring), background-color .2s ease, border-color .2s ease, box-shadow .22s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active,
+    .add-btn:active,
+    .cat-tab:active,
+    .order-mode-btn:active,
+    .loyalty-hero-btn:active,
+    .wallet-add-btn:active,
+    .cat-sheet-btn:active,
+    .account-link-btn:active {
+      transform: scale(.95);
+      transition-duration: .1s;
+    }
+
+    .item-card {
+      transition: transform .32s var(--ui-spring), border-color .2s ease, box-shadow .24s ease;
+    }
+
+    .item-card:active {
+      transform: scale(.985);
+      transition-duration: .1s;
+    }
+
+    .bottom-nav-item svg {
+      transition: transform .35s var(--ui-spring), color .2s ease;
+    }
+
+    .bottom-nav-item:active svg {
+      transform: scale(.84);
+      transition-duration: .1s;
+    }
+
+    .bottom-nav-item.is-active svg {
+      transform: translateY(-2px) scale(1.1);
+    }
+
+    .bottom-nav-badge.is-popping {
+      animation: uiBadgePop .38s var(--ui-spring) both;
+    }
+
+    @keyframes uiBadgePop {
+      0% { transform: scale(.4); }
+      65% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes uiOdometerIn {
+      0% { opacity: 0; transform: translateY(65%) scale(.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .num-roll {
+      display: inline-block;
+      animation: uiOdometerIn .28s var(--ui-spring) both;
+    }
+
+    .ui-burst-ring {
+      position: fixed;
+      width: 44px;
+      height: 44px;
+      border: 2px solid #D49635;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 500;
+      animation: uiBurstRing .44s var(--ui-ease) forwards;
+    }
+
+    @keyframes uiBurstRing {
+      0% { transform: translate(-50%, -50%) scale(.35); opacity: .9; }
+      100% { transform: translate(-50%, -50%) scale(1.75); opacity: 0; }
+    }
+
+    .stamp-slot {
+      animation: uiStampPop .46s var(--ui-spring) both;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
+
+    @keyframes uiStampPop {
+      0% { opacity: 0; transform: scale(.55) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .cat-sheet-btn {
+      animation: uiRowCascade .34s var(--ui-ease) both;
+      animation-delay: calc(var(--i, 0) * 42ms);
+    }
+
+    @keyframes uiRowCascade {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .ui-code-shake {
+      animation: uiCodeShake .36s ease-in-out both;
+    }
+
+    @keyframes uiCodeShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .sheet-panel {
+      transition: transform .36s var(--ui-ease), opacity .28s ease;
+    }
+
+    @media (max-width: 959px) {
+      .sheet-backdrop.is-app-page {
+        inset: 0 0 calc(62px + env(safe-area-inset-bottom, 0px)) 0;
+        z-index: 255;
+        background-color: var(--bg);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        align-items: stretch;
+      }
+
+      .sheet-backdrop.is-app-page .sheet-panel {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+        background-color: var(--bg);
+        padding-top: env(safe-area-inset-top, 0px);
+        transform: translateY(14px);
+        opacity: 0;
+        transition: transform .26s var(--ui-ease), opacity .22s ease;
+      }
+
+      .sheet-backdrop.is-app-page.is-open .sheet-panel {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .sheet-backdrop.is-app-page .sheet-handle-zone {
+        display: none;
+      }
+
+      .sheet-backdrop.is-app-page .sheet-close {
+        display: none;
+      }
+
+      .sheet-backdrop.is-app-page .sheet-header {
+        background-color: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding-block: 14px;
+      }
+
+      .sheet-backdrop.is-app-page .sheet-body {
+        padding-bottom: 24px;
+      }
+    }
+
+    .sheet-body > .btn-primary,
+    .sheet-body > .btn-secondary,
+    .sheet-body > button {
+      flex: 0 0 auto;
+    }
+
+    .sheet-body > .btn-primary,
+    .sheet-body > .btn-secondary {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 16px;
+    }
+
+    /* ======================================================================
        PREFERS-REDUCED-MOTION (معالجة حقيقية بدون حيلة .01ms)
        ====================================================================== */
     @media (prefers-reduced-motion: reduce) {
@@ -4343,8 +4571,27 @@
       }
 
       .toast,
-      .toast.is-leaving {
+      .toast.is-leaving,
+      .ui-burst-ring,
+      .ui-code-shake,
+      .stamp-slot,
+      .cat-sheet-btn,
+      .bottom-nav-badge.is-popping {
         animation: none;
+      }
+
+      .stepper-btn:active,
+      .btn-secondary:active,
+      .cat-tab:active,
+      .order-mode-btn:active,
+      .loyalty-hero-btn:active,
+      .wallet-add-btn:active,
+      .cat-sheet-btn:active,
+      .account-link-btn:active,
+      .item-card:active,
+      .bottom-nav-item:active svg,
+      .bottom-nav-item.is-active svg {
+        transform: none;
       }
     }
   </style>
@@ -4711,7 +4958,7 @@
   </div>
 
   <!-- 10B. CART BOTTOM SHEET -->
-  <div id="cartSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="cartSheetTitle" aria-hidden="true">
+  <div id="cartSheet" class="sheet-backdrop is-app-page" role="dialog" aria-modal="true" aria-labelledby="cartSheetTitle" aria-hidden="true">
     <div class="sheet-panel">
       <div class="sheet-handle-zone" aria-hidden="true"><div class="sheet-handle"></div></div>
       <div class="sheet-header">
@@ -4836,7 +5083,7 @@
   </div>
 
   <!-- 10E. LOYALTY CUPS SHEET (5 LARGE CUPS -> 6TH FREE + QR & APPLE WALLET) -->
-  <div id="loyaltySheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="loyaltySheetTitle" aria-hidden="true">
+  <div id="loyaltySheet" class="sheet-backdrop is-app-page" role="dialog" aria-modal="true" aria-labelledby="loyaltySheetTitle" aria-hidden="true">
     <div class="sheet-panel">
       <div class="sheet-handle-zone" aria-hidden="true"><div class="sheet-handle"></div></div>
       <div class="sheet-header">
@@ -4850,7 +5097,7 @@
   </div>
 
   <!-- 10F. QUICK CATEGORIES SHEET -->
-  <div id="categoriesSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="categoriesSheetTitle" aria-hidden="true">
+  <div id="categoriesSheet" class="sheet-backdrop is-app-page" role="dialog" aria-modal="true" aria-labelledby="categoriesSheetTitle" aria-hidden="true">
     <div class="sheet-panel">
       <div class="sheet-handle-zone" aria-hidden="true"><div class="sheet-handle"></div></div>
       <div class="sheet-header">
@@ -4864,7 +5111,7 @@
   </div>
 
   <!-- 10G. ACCOUNT SHEET (حسابي) -->
-  <div id="accountSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountSheetTitle" aria-hidden="true">
+  <div id="accountSheet" class="sheet-backdrop is-app-page" role="dialog" aria-modal="true" aria-labelledby="accountSheetTitle" aria-hidden="true">
     <div class="sheet-panel">
       <div class="sheet-handle-zone" aria-hidden="true"><div class="sheet-handle"></div></div>
       <div class="sheet-header">
@@ -6093,6 +6340,7 @@
       const mobileBar = document.getElementById('mobileCartBar');
       const bottomCartBadge = document.getElementById('bottomNavCartBadge');
 
+      const prevCount = lastCartCount;
       if (count !== lastCartCount) {
         rollNumber(desktopCountEl, String(count));
         rollNumber(mobileCountEl, String(count));
@@ -6101,6 +6349,11 @@
       if (bottomCartBadge) {
         bottomCartBadge.textContent = String(count);
         bottomCartBadge.hidden = count === 0;
+        if (count > 0 && count !== prevCount && !prefersReducedMotion()) {
+          bottomCartBadge.classList.remove('is-popping');
+          void bottomCartBadge.offsetWidth;
+          bottomCartBadge.classList.add('is-popping');
+        }
       }
       if (totalHalalas !== lastCartTotal) {
         rollNumber(mobileTotalEl, formatMoneyHtml(totalHalalas));
@@ -6186,6 +6439,20 @@
     // =========================================================================
     // SHEETS MANAGEMENT (Focus trap, Esc, Backdrop, Back button history)
     // =========================================================================
+    function syncBottomNavForSheet(sheetId) {
+      const map = {
+        categoriesSheet: 'bottomNavCatsBtn',
+        loyaltySheet: 'bottomNavLoyaltyBtn',
+        cartSheet: 'bottomNavCartBtn',
+        accountSheet: 'bottomNavAccountBtn'
+      };
+      const activeId = (sheetId && map[sheetId]) ? map[sheetId] : 'bottomNavMenuBtn';
+      ['bottomNavMenuBtn', 'bottomNavCatsBtn', 'bottomNavLoyaltyBtn', 'bottomNavCartBtn', 'bottomNavAccountBtn'].forEach((btnId) => {
+        const btn = document.getElementById(btnId);
+        if (btn) btn.classList.toggle('is-active', btnId === activeId);
+      });
+    }
+
     function openSheet(sheetId, pushHistory = true) {
       const prevSheetId = activeSheetId;
       if (prevSheetId && prevSheetId !== sheetId) {
@@ -6202,6 +6469,7 @@
 
       lastFocusedEl = document.activeElement;
       activeSheetId = sheetId;
+      syncBottomNavForSheet(sheetId);
       el.classList.add('is-open');
       el.setAttribute('aria-hidden', 'false');
       document.body.classList.add('sheet-open');
@@ -6226,7 +6494,10 @@
       }
       document.body.classList.remove('sheet-open');
       const wasActive = activeSheetId === id;
-      if (wasActive) activeSheetId = null;
+      if (wasActive) {
+        activeSheetId = null;
+        syncBottomNavForSheet(null);
+      }
 
       if (!fromPopstate && wasActive && history.state && history.state.wafSheet === id) {
         try {
@@ -7996,15 +8267,22 @@
       const bLoy = document.getElementById('bottomNavLoyaltyBtn');
       const bCart = document.getElementById('bottomNavCartBtn');
       const bAcc = document.getElementById('bottomNavAccountBtn');
+      const setBottomNavActive = (activeBtn) => {
+        [bMenu, bCats, bLoy, bCart, bAcc].forEach((b) => {
+          if (b) b.classList.toggle('is-active', b === activeBtn);
+        });
+      };
       if (bMenu) {
         bMenu.addEventListener('click', () => {
+          if (activeSheetId) closeSheet(activeSheetId);
+          setBottomNavActive(bMenu);
           window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
         });
       }
-      if (bCats) bCats.addEventListener('click', openCategoriesSheet);
-      if (bLoy) bLoy.addEventListener('click', openLoyaltySheet);
-      if (bCart) bCart.addEventListener('click', openCartWithShine);
-      if (bAcc) bAcc.addEventListener('click', openAccountSheet);
+      if (bCats) bCats.addEventListener('click', () => { setBottomNavActive(bCats); openCategoriesSheet(); });
+      if (bLoy) bLoy.addEventListener('click', () => { setBottomNavActive(bLoy); openLoyaltySheet(); });
+      if (bCart) bCart.addEventListener('click', () => { setBottomNavActive(bCart); openCartWithShine(); });
+      if (bAcc) bAcc.addEventListener('click', () => { setBottomNavActive(bAcc); openAccountSheet(); });
       document.getElementById('copyUrlBtn').addEventListener('click', () => {
         copyTextToClipboard(window.location.href, 'تم نسخ رابط الموقع');
       });
@@ -8091,11 +8369,11 @@
     function openCategoriesSheet() {
       const body = document.getElementById('categoriesSheetBody');
       if (!body) return;
-      body.innerHTML = `<div class="cat-sheet-grid">${CATEGORIES.map((cat) => {
+      body.innerHTML = `<div class="cat-sheet-grid">${CATEGORIES.map((cat, idx) => {
         const count = MENU_ITEMS.filter((i) => i.cat === cat.id).length;
         const isCurrent = activeCategoryId === cat.id;
         return `
-          <button type="button" class="cat-sheet-btn ${isCurrent ? 'is-current' : ''}" data-jump-cat="${escapeHtml(cat.id)}">
+          <button type="button" class="cat-sheet-btn ${isCurrent ? 'is-current' : ''}" style="--i:${idx}" data-jump-cat="${escapeHtml(cat.id)}">
             <span class="cat-sheet-title-wrap">
               <span>${escapeHtml(cat.name)}</span>
               ${cat.subtitle ? `<small class="cat-sheet-sub">${escapeHtml(cat.subtitle)}</small>` : ''}
@@ -8108,7 +8386,10 @@
       body.querySelectorAll('[data-jump-cat]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const catId = btn.dataset.jumpCat;
-          closeSheet('categoriesSheet');
+          if (history.state && history.state.wafSheet === 'categoriesSheet') {
+            try { history.replaceState(null, ''); } catch {}
+          }
+          closeSheet('categoriesSheet', true);
           if (searchQuery && searchQuery.trim()) {
             const sInput = document.getElementById('searchInput');
             const sClear = document.getElementById('searchClearBtn');
@@ -8117,13 +8398,22 @@
             searchQuery = '';
             renderMenu();
           }
-          const sec = document.getElementById(`sec-${catId}`);
-          if (!sec) return;
-          scrollSpyLocked = true;
-          clearTimeout(scrollSpyLockTimer);
-          setActiveTab(catId, true);
-          sec.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-          scrollSpyLockTimer = setTimeout(() => { scrollSpyLocked = false; }, 700);
+          setTimeout(() => {
+            const sec = document.getElementById(`sec-${catId}`);
+            if (!sec) return;
+            scrollSpyLocked = true;
+            clearTimeout(scrollSpyLockTimer);
+            setActiveTab(catId, true);
+            const headerEl = document.querySelector('.site-header');
+            const catNavWrap = document.querySelector('.cat-nav-wrap');
+            const stickyOffset = (headerEl ? headerEl.offsetHeight : 0) + (catNavWrap ? catNavWrap.offsetHeight : 0) + 12;
+            const targetY = sec.getBoundingClientRect().top + window.scrollY - stickyOffset;
+            window.scrollTo({
+              top: Math.max(0, targetY),
+              behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+            });
+            scrollSpyLockTimer = setTimeout(() => { scrollSpyLocked = false; }, 750);
+          }, 60);
         });
       });
 
@@ -8150,10 +8440,6 @@
             <span>💬 تواصل معنا عبر واتساب</span>
             <span style="color:var(--muted);" class="num" dir="ltr">${escapeHtml(CONFIG.PHONE || '')}</span>
           </a>
-          <button type="button" id="accountInstallAppBtn" class="account-link-btn">
-            <span>📲 تثبيت تطبيق واف كافيه على جوالك</span>
-            <span style="color:var(--muted);">تثبيت</span>
-          </button>
         </div>
       `;
 
@@ -8218,11 +8504,6 @@
           openLoyaltySheet();
         });
       }
-
-      document.getElementById('accountInstallAppBtn').addEventListener('click', () => {
-        closeSheet('accountSheet', true);
-        triggerInstallFlow();
-      });
 
       openSheet('accountSheet');
     }
@@ -8392,7 +8673,7 @@
       }
 
       const errHtml = loyaltyState.errorMsg
-        ? `<div class="field-error" style="margin:0;">${escapeHtml(loyaltyState.errorMsg)}</div>`
+        ? `<div class="field-error ui-code-shake" style="margin:0;">${escapeHtml(loyaltyState.errorMsg)}</div>`
         : '';
 
       if (loyaltyState.account) {
@@ -8413,17 +8694,26 @@
           ? `${walletBase}/api/google-pass?serial=${encodeURIComponent(acc.pass_serial)}&token=${encodeURIComponent(acc.pass_auth_token)}`
           : '';
 
+        const WAF_STAMP_CUP_HTML = `
+          <span class="stamp-cup-wrap" aria-hidden="true">
+            <svg class="stamp-cup-svg" viewBox="0 0 36 42" fill="none">
+              <path d="M5 9.5C5 8.1 6.1 7 7.5 7h21C29.9 7 31 8.1 31 9.5v2H5v-2Z" fill="#54212A"/>
+              <path d="M9 7l1.2-3.2c.3-.8 1-1.3 1.9-1.3h11.8c.9 0 1.6.5 1.9 1.3L27 7H9Z" fill="#3A141B"/>
+              <path d="M7.5 12h21l-2.6 25.2c-.2 1.6-1.5 2.8-3.1 2.8h-9.6c-1.6 0-2.9-1.2-3.1-2.8L7.5 12Z" fill="#54212A"/>
+            </svg>
+            <img src="./assets/logo-burgundy.png" alt="" class="stamp-cup-logo" />
+          </span>
+        `;
+
         const slotsHtml = Array.from({ length: target }, (_, i) => {
           const filled = i < stamps;
           return `
-            <div class="stamp-slot ${filled ? 'is-filled' : ''}" aria-label="كوب ${i + 1} ${filled ? 'مكتمل' : 'متبقي'}">
-              ${filled
-                ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
-                : `<span class="num">${i + 1}</span>`}
+            <div class="stamp-slot ${filled ? 'is-filled' : ''}" style="--i:${i}" aria-label="كوب ${i + 1} ${filled ? 'مكتمل' : 'متبقي'}">
+              ${filled ? WAF_STAMP_CUP_HTML : `<span class="num">${i + 1}</span>`}
             </div>
           `;
         }).join('') + `
-          <div class="stamp-slot is-reward ${freeCups > 0 ? 'is-unlocked' : ''}" aria-label="الكوب السادس مجاناً">
+          <div class="stamp-slot is-reward ${freeCups > 0 ? 'is-unlocked' : ''}" style="--i:${target}" aria-label="الكوب السادس مجاناً">
             <span>السادس<br/>مجاناً</span>
           </div>
         `;
@@ -8651,6 +8941,40 @@
       openSheet('loyaltySheet');
     }
 
+    async function loadCustomMenuItemsFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from('menu_items_custom')
+          .select('id, cat, name, description, price, img_data, available')
+          .eq('available', true)
+          .order('created_at', { ascending: true });
+        if (error || !Array.isArray(data) || !data.length) return;
+        let added = 0;
+        data.forEach((row) => {
+          const customId = `custom-${row.id}`;
+          if (MENU_ITEMS.some((m) => m.id === customId)) return;
+          MENU_ITEMS.push({
+            id: customId,
+            cat: row.cat,
+            name: row.name,
+            nameEn: '',
+            desc: row.description || 'مضاف حديثاً في واف كافيه.',
+            price: Number(row.price || 0),
+            img: row.img_data || '',
+            available: row.available !== false
+          });
+          added++;
+        });
+        if (added > 0) {
+          renderCategoryTabs();
+          renderMenu();
+          updateAllCartUI();
+          initReveal(false);
+        }
+      } catch {}
+    }
+
     function initLoyalty() {
       const url = String(loyaltyCfg.URL || '').trim();
       const key = String(loyaltyCfg.ANON_KEY || '').trim();
@@ -8664,6 +8988,8 @@
       supabaseClient = window.supabase.createClient(url, key, {
         auth: { persistSession: false, autoRefreshToken: false }
       });
+
+      loadCustomMenuItemsFromSupabase();
 
       if (getSavedLoyaltyToken()) {
         syncMyLoyalty().catch(() => {});
@@ -8751,8 +9077,23 @@
       }
     }
 
+    function spawnBurstRing(sourceEl) {
+      if (!sourceEl || prefersReducedMotion()) return;
+      const rect = sourceEl.getBoundingClientRect();
+      if (!rect.width) return;
+      const ring = document.createElement('span');
+      ring.className = 'ui-burst-ring';
+      ring.style.left = `${rect.left + rect.width / 2}px`;
+      ring.style.top = `${rect.top + rect.height / 2}px`;
+      document.body.appendChild(ring);
+      setTimeout(() => {
+        if (ring.parentNode) ring.remove();
+      }, 460);
+    }
+
     function flyToCart(sourceEl, imgSrc) {
       try { if (navigator.vibrate) navigator.vibrate(8); } catch {}
+      spawnBurstRing(sourceEl);
 
       const desktopBtn = document.getElementById('desktopCartBtn');
       const mobileBar = document.getElementById('mobileCartBar');
@@ -8828,6 +9169,7 @@
         let dragging = false;
 
         const onDown = (e) => {
+          if (backdrop.classList.contains('is-app-page') && window.innerWidth < 960) return;
           if (e.target.closest('button')) return;
           dragging = true;
           startY = e.clientY;

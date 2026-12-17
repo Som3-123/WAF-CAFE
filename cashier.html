@@ -195,6 +195,165 @@
 
     .card[hidden] { display: none; }
 
+    .workspace-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .workspace-stack[hidden] {
+      display: none !important;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--radius-md);
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .mode-tab-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: background-color .18s ease, color .18s ease;
+    }
+
+    .mode-tab-btn.is-active {
+      background-color: var(--ink);
+      color: var(--on-ink);
+    }
+
+    .stamp-cup-wrap {
+      position: relative;
+      width: 72%;
+      height: 78%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stamp-cup-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stamp-cup-logo {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #DECBB7;
+      background-color: #54212A;
+    }
+
+    .img-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .img-preview-box {
+      width: 76px;
+      height: 76px;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--line-strong);
+      background-color: var(--bg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .img-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .custom-menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+    }
+
+    .custom-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .custom-menu-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      flex-shrink: 0;
+      background-color: var(--paper);
+    }
+
+    .custom-menu-meta {
+      min-width: 0;
+    }
+
+    .custom-menu-meta strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .custom-menu-meta small {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .btn-del-item {
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .btn-del-item.is-confirming {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+    }
+
     .card-title {
       margin: 0;
       font-family: var(--font-display);
@@ -644,8 +803,14 @@
       <button type="button" id="pinSubmitBtn" class="btn-primary">دخول الكاشير</button>
     </section>
 
-    <!-- مساحة عمل الكاشير -->
-    <section id="workspaceSection" hidden style="display:flex;flex-direction:column;gap:14px;">
+    <!-- مساحة عمل الكاشير (مخفية تماماً قبل تسجيل الدخول بالرقم السري) -->
+    <section id="workspaceSection" class="workspace-stack" hidden>
+      <div class="mode-tabs" role="tablist" aria-label="أقسام الكاشير">
+        <button type="button" id="tabLoyaltyBtn" class="mode-tab-btn is-active" role="tab" aria-selected="true">☕ أكواب الولاء</button>
+        <button type="button" id="tabMenuBtn" class="mode-tab-btn" role="tab" aria-selected="false">➕ إدارة الأصناف</button>
+      </div>
+
+      <div id="loyaltyManagePane" class="workspace-stack">
       <!-- البحث برقم الجوال أو مسح QR -->
       <div class="card">
         <h2 class="card-title">البحث برقم الجوال أو مسح QR</h2>
@@ -729,6 +894,65 @@
           <div style="color:var(--muted);font-size:0.86rem;">لا توجد حركات مسجّلة بعد.</div>
         </div>
       </div>
+      </div>
+
+      <!-- قسم إدارة وإضافة الأصناف للموقع -->
+      <div id="menuManagePane" class="workspace-stack" hidden>
+        <div class="card">
+          <h2 class="card-title">إضافة صنف جديد للموقع</h2>
+
+          <div>
+            <span class="field-label">صورة الصنف <span style="color:var(--muted);font-weight:400;font-size:0.78rem;">(تُضغط وتُرفع تلقائياً)</span></span>
+            <div class="img-picker-row">
+              <div id="menuImgPreview" class="img-preview-box">معاينة الصورة</div>
+              <div style="flex:1;min-width:170px;display:flex;flex-direction:column;gap:6px;">
+                <input id="menuImgInput" type="file" accept="image/*" style="display:none;" />
+                <button type="button" id="menuImgPickBtn" class="btn-outline" style="width:100%;">📷 اختيار / إرفاق صورة</button>
+                <button type="button" id="menuImgClearBtn" class="btn-outline" style="width:100%;" hidden>إزالة الصورة</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="menuNameInput" class="field-label">اسم الصنف</label>
+            <input id="menuNameInput" type="text" maxlength="80" class="field-input" placeholder="مثال: آيس ماتشا فانيلا" />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label for="menuPriceInput" class="field-label">السعر (ريال)</label>
+              <input id="menuPriceInput" type="number" inputmode="decimal" step="0.5" min="0" max="9999" dir="ltr" class="field-input" placeholder="15" />
+            </div>
+            <div>
+              <label for="menuCatSelect" class="field-label">القسم</label>
+              <select id="menuCatSelect" class="field-input">
+                <option value="black-coffee">القهوة السوداء</option>
+                <option value="cold-drinks">المشروبات الباردة</option>
+                <option value="hot-drinks">المشروبات الحارة</option>
+                <option value="desserts">الحلا</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="menuDescInput" class="field-label">وصف الصنف <span style="color:var(--muted);font-weight:400;font-size:0.78rem;">(اختياري)</span></label>
+            <input id="menuDescInput" type="text" maxlength="160" class="field-input" placeholder="مثال: محضر طازجاً بالحليب والكريمة" />
+          </div>
+
+          <div id="menuFormError" class="error-msg" hidden></div>
+          <button type="button" id="menuAddSubmitBtn" class="btn-primary">إضافة الصنف إلى الموقع</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <h2 class="card-title">الأصناف المضافة للموقع</h2>
+            <button type="button" id="refreshMenuItemsBtn" class="btn-outline">تحديث</button>
+          </div>
+          <div id="customMenuList" class="log-list">
+            <div style="color:var(--muted);font-size:0.86rem;">لا توجد أصناف مضافة بعد.</div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -753,6 +977,26 @@
       let resetPinArmTimer = null;
       let qrScanner = null;
       let qrScanning = false;
+      let pendingMenuImgData = '';
+      let deleteArmMap = new Map();
+
+      const CAT_LABELS = {
+        'black-coffee': 'القهوة السوداء',
+        'cold-drinks': 'المشروبات الباردة',
+        'hot-drinks': 'المشروبات الحارة',
+        'desserts': 'الحلا'
+      };
+
+      const WAF_STAMP_CUP_HTML = `
+        <span class="stamp-cup-wrap" aria-hidden="true">
+          <svg class="stamp-cup-svg" viewBox="0 0 36 42" fill="none">
+            <path d="M5 9.5C5 8.1 6.1 7 7.5 7h21C29.9 7 31 8.1 31 9.5v2H5v-2Z" fill="#54212A"/>
+            <path d="M9 7l1.2-3.2c.3-.8 1-1.3 1.9-1.3h11.8c.9 0 1.6.5 1.9 1.3L27 7H9Z" fill="#3A141B"/>
+            <path d="M7.5 12h21l-2.6 25.2c-.2 1.6-1.5 2.8-3.1 2.8h-9.6c-1.6 0-2.9-1.2-3.1-2.8L7.5 12Z" fill="#54212A"/>
+          </svg>
+          <img src="./assets/logo-burgundy.png" alt="" class="stamp-cup-logo" />
+        </span>
+      `;
 
       function escapeHtml(s) {
         return String(s || '')
@@ -927,7 +1171,7 @@
         const row = document.getElementById('custStampsRow');
         row.innerHTML = Array.from({ length: stampsTarget }, (_, i) => {
           const filled = i < stamps;
-          return `<div class="stamp-dot ${filled ? 'is-filled' : ''}">${filled ? '✓' : (i + 1)}</div>`;
+          return `<div class="stamp-dot ${filled ? 'is-filled' : ''}">${filled ? WAF_STAMP_CUP_HTML : (i + 1)}</div>`;
         }).join('') + `<div class="stamp-dot is-free ${freeCups > 0 ? 'is-unlocked' : ''}">السادس<br/>مجاناً</div>`;
 
         resetRedeemConfirm();
@@ -976,6 +1220,7 @@
           document.getElementById('pinCard').hidden = true;
           document.getElementById('workspaceSection').hidden = false;
           document.getElementById('lockBtn').hidden = false;
+          switchCashierTab('loyalty');
           loadRecentLogs();
           setTimeout(() => document.getElementById('phoneSearchInput').focus(), 80);
         } catch {
@@ -1114,6 +1359,135 @@
         }
       }
 
+      function switchCashierTab(mode) {
+        const isMenu = mode === 'menu';
+        document.getElementById('loyaltyManagePane').hidden = isMenu;
+        document.getElementById('menuManagePane').hidden = !isMenu;
+        document.getElementById('tabLoyaltyBtn').classList.toggle('is-active', !isMenu);
+        document.getElementById('tabLoyaltyBtn').setAttribute('aria-selected', String(!isMenu));
+        document.getElementById('tabMenuBtn').classList.toggle('is-active', isMenu);
+        document.getElementById('tabMenuBtn').setAttribute('aria-selected', String(isMenu));
+        if (isMenu) {
+          stopQrScanner();
+          loadCustomMenuItems();
+        }
+      }
+
+      function compressImageToDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('READ_FAIL'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('IMG_FAIL'));
+            img.onload = () => {
+              const size = 480;
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              resolve(canvas.toDataURL('image/jpeg', 0.78));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function loadCustomMenuItems() {
+        if (!db || !activePin) return;
+        const list = document.getElementById('customMenuList');
+        try {
+          const { data, error } = await db.rpc('waf_cashier_list_menu_items', { p_pin: activePin });
+          if (error) throw error;
+          const items = Array.isArray(data) ? data : [];
+          if (!items.length) {
+            list.innerHTML = '<div style="color:var(--muted);font-size:0.86rem;">لا توجد أصناف مضافة من الكاشير بعد.</div>';
+            return;
+          }
+          list.innerHTML = items.map((item) => {
+            const thumb = item.img_data
+              ? `<img src="${escapeHtml(item.img_data)}" alt="" class="custom-menu-thumb" />`
+              : `<img src="./assets/logo-burgundy.png" alt="" class="custom-menu-thumb" />`;
+            const catLabel = CAT_LABELS[item.cat] || item.cat;
+            return `
+              <div class="custom-menu-row">
+                <div class="custom-menu-left">
+                  ${thumb}
+                  <div class="custom-menu-meta">
+                    <strong>${escapeHtml(item.name)}</strong>
+                    <small>${escapeHtml(catLabel)} • <span class="num">${escapeHtml(String(item.price))}</span> ر.س</small>
+                  </div>
+                </div>
+                <button type="button" class="btn-del-item" data-del-menu="${escapeHtml(item.id)}">حذف</button>
+              </div>
+            `;
+          }).join('');
+        } catch {
+          list.innerHTML = '<div style="color:var(--danger);font-size:0.84rem;">يرجى تشغيل ملف <code>supabase-menu-upgrade.sql</code> في Supabase لتفعيل إدارة الأصناف.</div>';
+        }
+      }
+
+      async function submitNewMenuItem() {
+        setError('menuFormError', '');
+        const nameVal = document.getElementById('menuNameInput').value.trim();
+        const priceVal = Number(document.getElementById('menuPriceInput').value);
+        const catVal = document.getElementById('menuCatSelect').value;
+        const descVal = document.getElementById('menuDescInput').value.trim();
+
+        if (!nameVal) {
+          setError('menuFormError', 'اكتب اسم الصنف أولاً.');
+          return;
+        }
+        if (!Number.isFinite(priceVal) || priceVal < 0) {
+          setError('menuFormError', 'أدخل سعراً صحيحاً بالريال.');
+          return;
+        }
+
+        const btn = document.getElementById('menuAddSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'جاري إضافة الصنف...';
+        try {
+          const { error } = await db.rpc('waf_cashier_add_menu_item', {
+            p_pin: activePin,
+            p_cat: catVal,
+            p_name: nameVal,
+            p_price: priceVal,
+            p_description: descVal,
+            p_img_data: pendingMenuImgData || ''
+          });
+          if (error) throw error;
+          document.getElementById('menuNameInput').value = '';
+          document.getElementById('menuPriceInput').value = '';
+          document.getElementById('menuDescInput').value = '';
+          clearMenuImagePreview();
+          await loadCustomMenuItems();
+          showToast(`تمت إضافة "${nameVal}" إلى المنيو فوراً ✓`);
+        } catch (err) {
+          const msg = String(err && err.message || '').toLowerCase();
+          setError(
+            'menuFormError',
+            msg.includes('waf_cashier_add_menu_item') || msg.includes('could not find the function')
+              ? 'يرجى تشغيل ملف الترقية supabase-menu-upgrade.sql في Supabase أولاً.'
+              : 'تعذّرت إضافة الصنف، حاول مرة أخرى.'
+          );
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'إضافة الصنف إلى الموقع';
+        }
+      }
+
+      function clearMenuImagePreview() {
+        pendingMenuImgData = '';
+        document.getElementById('menuImgInput').value = '';
+        document.getElementById('menuImgPreview').innerHTML = 'معاينة الصورة';
+        document.getElementById('menuImgClearBtn').hidden = true;
+      }
+
       function lockTerminal() {
         stopQrScanner();
         activePin = '';
@@ -1180,6 +1554,56 @@
         document.getElementById('qrScanToggleBtn').addEventListener('click', startQrScanner);
         document.getElementById('qrScanCloseBtn').addEventListener('click', stopQrScanner);
         document.getElementById('refreshLogsBtn').addEventListener('click', loadRecentLogs);
+
+        document.getElementById('tabLoyaltyBtn').addEventListener('click', () => switchCashierTab('loyalty'));
+        document.getElementById('tabMenuBtn').addEventListener('click', () => switchCashierTab('menu'));
+        document.getElementById('menuImgPickBtn').addEventListener('click', () => document.getElementById('menuImgInput').click());
+        document.getElementById('menuImgClearBtn').addEventListener('click', clearMenuImagePreview);
+        document.getElementById('menuImgInput').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            pendingMenuImgData = await compressImageToDataUrl(file);
+            document.getElementById('menuImgPreview').innerHTML = `<img src="${pendingMenuImgData}" alt="معاينة الصنف" />`;
+            document.getElementById('menuImgClearBtn').hidden = false;
+          } catch {
+            showToast('تعذّرت قراءة الصورة المختارة.');
+          }
+        });
+        document.getElementById('menuAddSubmitBtn').addEventListener('click', submitNewMenuItem);
+        document.getElementById('refreshMenuItemsBtn').addEventListener('click', loadCustomMenuItems);
+        document.getElementById('customMenuList').addEventListener('click', async (e) => {
+          const btn = e.target.closest('[data-del-menu]');
+          if (!btn) return;
+          const itemId = btn.dataset.delMenu;
+          if (!deleteArmMap.get(itemId)) {
+            deleteArmMap.set(itemId, true);
+            btn.classList.add('is-confirming');
+            btn.textContent = 'تأكيد الحذف';
+            setTimeout(() => {
+              deleteArmMap.delete(itemId);
+              if (btn.isConnected) {
+                btn.classList.remove('is-confirming');
+                btn.textContent = 'حذف';
+              }
+            }, 4000);
+            return;
+          }
+          deleteArmMap.delete(itemId);
+          btn.disabled = true;
+          try {
+            const { error } = await db.rpc('waf_cashier_delete_menu_item', {
+              p_pin: activePin,
+              p_item_id: itemId
+            });
+            if (error) throw error;
+            showToast('تم حذف الصنف من الموقع ✓');
+            await loadCustomMenuItems();
+          } catch {
+            showToast('تعذّر حذف الصنف.');
+            btn.disabled = false;
+          }
+        });
 
         try {
           const savedPin = sessionStorage.getItem(PIN_SESSION_KEY);
