@@ -1038,6 +1038,7 @@
             <span id="custFreePill" class="free-pill">0 مجاني</span>
           </div>
           <div id="custStampsRow" class="stamps-row"></div>
+          <div id="custCarryoverNote" style="text-align:center;font-size:0.78rem;color:#DECBB7;" hidden></div>
           <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#DECBB7;">
             <span>إجمالي الأكواب: <strong id="custTotalCups" class="num">0</strong></span>
             <span>المستبدلة: <strong id="custTotalRedeemed" class="num">0</strong></span>
@@ -1495,9 +1496,20 @@
 
         const row = document.getElementById('custStampsRow');
         row.innerHTML = Array.from({ length: stampsTarget }, (_, i) => {
-          const filled = i < stamps;
+          const filled = freeCups > 0 || i < stamps;
           return `<div class="stamp-dot ${filled ? 'is-filled' : ''}">${filled ? WAF_STAMP_CUP_HTML : (i + 1)}</div>`;
         }).join('') + `<div class="stamp-dot is-free ${freeCups > 0 ? 'is-unlocked' : ''}">السادس<br/>مجاناً</div>`;
+
+        const carryNote = document.getElementById('custCarryoverNote');
+        if (carryNote) {
+          if (freeCups > 0 && stamps > 0) {
+            carryNote.innerHTML = `مكتمل 5/5 • <strong class="num">+${stamps}</strong> كوب محفوظ للدورة القادمة`;
+            carryNote.hidden = false;
+          } else {
+            carryNote.hidden = true;
+            carryNote.textContent = '';
+          }
+        }
 
         resetRedeemConfirm();
         resetPinBtnState();

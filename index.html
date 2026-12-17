@@ -8871,7 +8871,7 @@
         `;
 
         const slotsHtml = Array.from({ length: target }, (_, i) => {
-          const filled = i < stamps;
+          const filled = freeCups > 0 || i < stamps;
           return `
             <div class="stamp-slot ${filled ? 'is-filled' : ''}" style="--i:${i}" aria-label="كوب ${i + 1} ${filled ? 'مكتمل' : 'متبقي'}">
               ${filled ? WAF_STAMP_CUP_HTML : `<span class="num">${i + 1}</span>`}
@@ -8882,6 +8882,10 @@
             <span>السادس<br/>مجاناً</span>
           </div>
         `;
+
+        const carryoverNoteHtml = (freeCups > 0 && stamps > 0)
+          ? `<div style="margin-top:8px;text-align:center;font-size:0.78rem;color:#DECBB7;">مكتمل 5/5 • <strong class="num">+${stamps}</strong> كوب محفوظ للدورة القادمة</div>`
+          : '';
 
         const txHtml = loyaltyState.transactions.length
           ? loyaltyState.transactions.map((tx) => {
@@ -8945,6 +8949,7 @@
               </span>
             </div>
             <div class="loyalty-stamps-grid">${slotsHtml}</div>
+            ${carryoverNoteHtml}
             <div class="loyalty-qr-wrap">
               <div class="loyalty-qr-box" aria-label="رمز QR لبطاقة ولاء ${escapeHtml(localPhone)}">${qrMarkup}</div>
               <div class="loyalty-qr-caption">اعرض هذا الكود للكاشير عند الطلب لإضافة أو استبدال كوبك</div>
