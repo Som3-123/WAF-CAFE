@@ -8305,6 +8305,7 @@
 
       // Open cart triggers (with single WhatsApp shine)
       const openCartWithShine = () => {
+        loadCustomMenuItemsFromSupabase(true);
         renderCartSheet();
         openSheet('cartSheet');
         const waBtn = document.getElementById('sendWhatsappBtn');
@@ -9105,15 +9106,22 @@
       openSheet('loyaltySheet');
     }
 
+    const BASE_MENU_SNAPSHOT = JSON.parse(JSON.stringify(MENU_ITEMS));
+    let lastMenuStateSignature = '';
+    let menuSyncInFlight = false;
+    let menuPollTimer = null;
+    let menuRealtimeBound = false;
+
     function normalizeMenuCat(rawCat) {
       const c = String(rawCat || '').trim();
       return c === 'desserts' ? 'dessert' : c;
     }
 
-    async function loadCustomMenuItemsFromSupabase() {
+    async function loadCustomMenuItemsFromSupabase(isBackground = false) {
       const url = String(loyaltyCfg.URL || '').trim().replace(/\/+$/, '');
       const key = String(loyaltyCfg.ANON_KEY || '').trim();
-      if (!supabaseClient && (!url || !key)) return;
+      if ((!supabaseClient && (!url || !key)) || menuSyncInFlight) return;
+      menuSyncInFlight = true;
       try {
         let stateData = null;
 
@@ -9126,6 +9134,7 @@
         if (!stateData && url && key) {
           const resp = await fetch(`${url}/rest/v1/rpc/waf_public_menu_state`, {
             method: 'POST',
+            cache: 'no-store',
             headers: {
               'apikey': key,
               'Content-Type': 'application/json'
@@ -9148,6 +9157,7 @@
           if (!Array.isArray(fallbackRows) && url && key) {
             const resp = await fetch(`${url}/rest/v1/rpc/waf_public_menu_items`, {
               method: 'POST',
+              cache: 'no-store',
               headers: { 'apikey': key, 'Content-Type': 'application/json' },
               body: '{}'
             });
@@ -9163,11 +9173,17 @@
 
         if (!stateData) return;
 
-        let changed = false;
+        const signature = JSON.stringify(stateData);
+        if (signature === lastMenuStateSignature) return;
+        lastMenuStateSignature = signature;
+
         const overrides = Array.isArray(stateData.overrides) ? stateData.overrides : [];
-        overrides.forEach((ov) => {
-          const target = MENU_ITEMS.find((m) => m.id === ov.item_id);
-          if (!target) return;
+        const overridesMap = new Map(overrides.map((ov) => [ov.item_id, ov]));
+
+        const rebuilt = JSON.parse(JSON.stringify(BASE_MENU_SNAPSHOT));
+        rebuilt.forEach((target) => {
+          const ov = overridesMap.get(target.id);
+          if (!ov) return;
           if (ov.cat) target.cat = normalizeMenuCat(ov.cat);
           if (ov.name) target.name = ov.name;
           if (ov.price !== null && ov.price !== undefined) {
@@ -9185,7 +9201,6 @@
           target.hidden = Boolean(ov.hidden);
           target.stockQty = (ov.stock_qty === null || ov.stock_qty === undefined) ? null : Math.max(0, Number(ov.stock_qty));
           target.available = ov.available !== false && (target.stockQty === null || target.stockQty > 0);
-          changed = true;
         });
 
         const customRows = Array.isArray(stateData.custom_items) ? stateData.custom_items : [];
@@ -9194,48 +9209,89 @@
           const normalizedCat = normalizeMenuCat(row.cat);
           const stockQty = (row.stock_qty === null || row.stock_qty === undefined) ? null : Math.max(0, Number(row.stock_qty));
           const available = row.available !== false && (stockQty === null || stockQty > 0);
-          const existing = MENU_ITEMS.find((m) => m.id === customId);
-          if (existing) {
-            existing.cat = normalizedCat;
-            existing.name = row.name;
-            existing.price = Number(row.price || 0);
-            existing.img = row.img_data || '';
-            existing.stockQty = stockQty;
-            existing.available = available;
-          } else {
-            MENU_ITEMS.push({
-              id: customId,
-              cat: normalizedCat,
-              name: row.name,
-              nameEn: '',
-              desc: '',
-              price: Number(row.price || 0),
-              img: row.img_data || '',
-              stockQty,
-              available
-            });
-          }
-          changed = true;
+          rebuilt.push({
+            id: customId,
+            cat: normalizedCat,
+            name: row.name,
+            nameEn: '',
+            desc: '',
+            price: Number(row.price || 0),
+            img: row.img_data || '',
+            stockQty,
+            available
+          });
         });
 
-        if (changed) {
-          clampCartToStock();
-          renderCategoryTabs();
-          renderMenu();
-          updateAllCartUI();
-          initReveal(false);
+        MENU_ITEMS.length = 0;
+        rebuilt.forEach((item) => MENU_ITEMS.push(item));
+
+        const cartChanged = clampCartToStock();
+        renderCategoryTabs();
+        renderMenu();
+        updateAllCartUI();
+        initReveal(false);
+
+        if (cartChanged) {
+          if (activeSheetId === 'cartSheet') renderCartSheet();
+          if (isBackground) showToast('تم تحديث السلة حسب توفر الأصناف الحالي');
         }
-      } catch {}
+
+        if (activeSheetId === 'itemSheet' && currentCustomState) {
+          const openItem = getItemById(currentCustomState.itemId);
+          if (!openItem || openItem.hidden === true || isItemUnavailable(openItem)) {
+            closeSheet('itemSheet');
+            showToast('عذراً، نفد هذا الصنف للتو');
+          } else {
+            const maxAdd = getMaxAddableQty(openItem);
+            if (maxAdd > 0 && currentCustomState.qty > maxAdd) {
+              currentCustomState.qty = maxAdd;
+            }
+            updateCustomSheetTotal();
+          }
+        }
+      } catch {
+      } finally {
+        menuSyncInFlight = false;
+      }
+    }
+
+    function startLiveMenuAutoSync() {
+      if (!menuPollTimer) {
+        menuPollTimer = setInterval(() => {
+          if (!document.hidden) loadCustomMenuItemsFromSupabase(true);
+        }, 6000);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) loadCustomMenuItemsFromSupabase(true);
+        });
+        window.addEventListener('focus', () => loadCustomMenuItemsFromSupabase(true));
+        window.addEventListener('online', () => loadCustomMenuItemsFromSupabase(true));
+      }
+
+      if (supabaseClient && typeof supabaseClient.channel === 'function' && !menuRealtimeBound) {
+        menuRealtimeBound = true;
+        try {
+          supabaseClient
+            .channel('waf-menu-live-sync')
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'menu_item_overrides' }, () => {
+              loadCustomMenuItemsFromSupabase(true);
+            })
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'menu_items_custom' }, () => {
+              loadCustomMenuItemsFromSupabase(true);
+            })
+            .subscribe();
+        } catch {}
+      }
     }
 
     function initLoyalty() {
       const url = String(loyaltyCfg.URL || '').trim();
       const key = String(loyaltyCfg.ANON_KEY || '').trim();
-      if (url && key) {
-        loadCustomMenuItemsFromSupabase();
-      }
       if (!url || !key || !window.supabase || typeof window.supabase.createClient !== 'function') {
         loyaltyState.configured = false;
+        if (url && key) {
+          loadCustomMenuItemsFromSupabase(false);
+          startLiveMenuAutoSync();
+        }
         updateHeroLoyaltyUI();
         return;
       }
@@ -9244,6 +9300,9 @@
       supabaseClient = window.supabase.createClient(url, key, {
         auth: { persistSession: false, autoRefreshToken: false }
       });
+
+      loadCustomMenuItemsFromSupabase(false);
+      startLiveMenuAutoSync();
 
       if (getSavedLoyaltyToken()) {
         syncMyLoyalty().catch(() => {});
