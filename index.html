@@ -1394,15 +1394,34 @@
       gap: 2px;
     }
 
+    .loyalty-hero-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #DECBB7;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .loyalty-hero-eyebrow[hidden] {
+      display: none;
+    }
+
     .loyalty-hero-txt b {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(0.8rem, 3.4vw, 0.92rem);
+      font-size: clamp(0.82rem, 3.4vw, 0.94rem);
       line-height: 1.3;
       color: #FAF5EF;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .loyalty-hero-txt b.is-customer-name {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      font-size: clamp(0.88rem, 3.6vw, 1rem);
     }
 
     .loyalty-hero-txt small {
@@ -2792,6 +2811,224 @@
     }
 
     /* ======================================================================
+       9B. APP-STYLE MOBILE BOTTOM NAVIGATION BAR & CATEGORIES SHEET
+       ====================================================================== */
+    .mobile-bottom-nav {
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: 260;
+      background-color: var(--paper);
+      border-top: 1px solid var(--line);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+      box-shadow: 0 -6px 22px rgba(84, 33, 42, .08);
+    }
+
+    .bottom-nav-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 50px;
+      padding: 4px 2px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.2;
+      transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+    }
+
+    .bottom-nav-item:active {
+      transform: scale(.96);
+    }
+
+    .bottom-nav-item svg {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+
+    .bottom-nav-item.is-active {
+      color: var(--ink);
+      background-color: var(--crema-soft);
+      font-weight: 700;
+    }
+
+    .bottom-nav-item.is-loyalty svg {
+      color: #D49635;
+    }
+
+    .bottom-nav-badge {
+      position: absolute;
+      top: 3px;
+      inset-inline-end: 8%;
+      min-width: 18px;
+      height: 18px;
+      padding-inline: 5px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: var(--on-ink);
+      font-size: 0.64rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+    }
+
+    .bottom-nav-badge[hidden] {
+      display: none;
+    }
+
+    .cat-sheet-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cat-sheet-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: var(--fs-base);
+      font-weight: 700;
+      text-align: start;
+    }
+
+    .cat-sheet-btn.is-current {
+      background-color: var(--crema-soft);
+      border-color: var(--ink);
+    }
+
+    .cat-sheet-count {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .cat-sheet-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .cat-sheet-sub {
+      font-family: var(--font-body);
+      font-size: var(--fs-xs);
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .account-hero-card {
+      background: linear-gradient(145deg, #54212A 0%, #3A141B 100%);
+      color: #FAF5EF;
+      border: 1px solid rgba(222, 203, 183, .28);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .account-hero-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .account-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: #DECBB7;
+      color: #54212A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .account-hero-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 2px;
+    }
+
+    .account-hero-meta strong {
+      font-family: var(--font-display);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      color: #FAF5EF;
+      line-height: 1.3;
+    }
+
+    .account-hero-meta span {
+      font-size: var(--fs-xs);
+      color: #DECBB7;
+    }
+
+    .account-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .account-link-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 959px) {
+      .mobile-cart-bar {
+        inset-block-end: calc(74px + env(safe-area-inset-bottom, 0px));
+      }
+      .site-footer {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      }
+      .toast-region {
+        inset-block-end: calc(78px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* ======================================================================
        10. BOTTOM SHEETS (ITEM CUSTOMIZER, CART, iOS INSTALL)
        ====================================================================== */
     .sheet-backdrop {
@@ -3970,6 +4207,9 @@
       .mobile-cart-bar {
         display: none !important;
       }
+      .mobile-bottom-nav {
+        display: none !important;
+      }
       .toast-region {
         inset-block-end: 24px;
       }
@@ -4171,8 +4411,9 @@
 
         <button type="button" id="desktopCartBtn" class="icon-btn desktop-cart-btn" aria-label="فتح سلة الطلبات">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 7h12l-1 13H7L6 7Z"/>
-            <path d="M9 7V6a3 3 0 0 1 6 0v1"/>
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
           </svg>
           <span>السلة</span>
           <span id="desktopCartCount" class="cart-pill-count num">0</span>
@@ -4271,6 +4512,7 @@
                 </svg>
               </span>
               <span class="loyalty-hero-txt">
+                <span id="heroLoyaltyEyebrow" class="loyalty-hero-eyebrow" hidden>نقاط ولاء</span>
                 <b id="heroLoyaltyTitle">نقاط ولاء • أكواب واف</b>
               </span>
             </span>
@@ -4392,6 +4634,53 @@
       <svg class="mobile-cart-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
     </span>
   </button>
+
+  <!-- 9B. APP-STYLE MOBILE BOTTOM NAVIGATION BAR -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="التنقل السريع">
+    <button type="button" id="bottomNavMenuBtn" class="bottom-nav-item is-active" aria-label="العودة للرئيسية">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>الرئيسية</span>
+    </button>
+
+    <button type="button" id="bottomNavCatsBtn" class="bottom-nav-item" aria-label="عرض أقسام المنيو">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+      <span>الأقسام</span>
+    </button>
+
+    <button type="button" id="bottomNavLoyaltyBtn" class="bottom-nav-item is-loyalty" aria-label="فتح بطاقة ولاء">
+      <span id="bottomNavLoyaltyBadge" class="bottom-nav-badge num" hidden></span>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+      <span>ولاء</span>
+    </button>
+
+    <button type="button" id="bottomNavCartBtn" class="bottom-nav-item" aria-label="فتح سلة الطلبات">
+      <span id="bottomNavCartBadge" class="bottom-nav-badge num" hidden>0</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+        <path d="M3 6h18"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span>السلة</span>
+    </button>
+
+    <button type="button" id="bottomNavAccountBtn" class="bottom-nav-item" aria-label="فتح حسابي">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span>حسابي</span>
+    </button>
+  </nav>
 
   <!-- 10A. ITEM CUSTOMIZATION BOTTOM SHEET -->
   <div id="itemSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="itemSheetTitle" aria-hidden="true">
@@ -4557,6 +4846,34 @@
         </button>
       </div>
       <div id="loyaltySheetBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- 10F. QUICK CATEGORIES SHEET -->
+  <div id="categoriesSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="categoriesSheetTitle" aria-hidden="true">
+    <div class="sheet-panel">
+      <div class="sheet-handle-zone" aria-hidden="true"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <h2 id="categoriesSheetTitle" class="sheet-title">أقسام المنيو</h2>
+        <button type="button" class="sheet-close" data-close-sheet="categoriesSheet" aria-label="إغلاق الأقسام">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="categoriesSheetBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- 10G. ACCOUNT SHEET (حسابي) -->
+  <div id="accountSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountSheetTitle" aria-hidden="true">
+    <div class="sheet-panel">
+      <div class="sheet-handle-zone" aria-hidden="true"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <h2 id="accountSheetTitle" class="sheet-title">حسابي</h2>
+        <button type="button" class="sheet-close" data-close-sheet="accountSheet" aria-label="إغلاق حسابي">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="accountSheetBody" class="sheet-body"></div>
     </div>
   </div>
 
@@ -5774,11 +6091,16 @@
       const mobileCountEl = document.getElementById('mobileCartCount');
       const mobileTotalEl = document.getElementById('mobileCartTotal');
       const mobileBar = document.getElementById('mobileCartBar');
+      const bottomCartBadge = document.getElementById('bottomNavCartBadge');
 
       if (count !== lastCartCount) {
         rollNumber(desktopCountEl, String(count));
         rollNumber(mobileCountEl, String(count));
         lastCartCount = count;
+      }
+      if (bottomCartBadge) {
+        bottomCartBadge.textContent = String(count);
+        bottomCartBadge.hidden = count === 0;
       }
       if (totalHalalas !== lastCartTotal) {
         rollNumber(mobileTotalEl, formatMoneyHtml(totalHalalas));
@@ -7661,6 +7983,21 @@
       document.getElementById('heroLoyaltyBtn').addEventListener('click', openLoyaltySheet);
       const hlb = document.getElementById('headerLoyaltyBtn');
       if (hlb) hlb.addEventListener('click', openLoyaltySheet);
+
+      const bMenu = document.getElementById('bottomNavMenuBtn');
+      const bCats = document.getElementById('bottomNavCatsBtn');
+      const bLoy = document.getElementById('bottomNavLoyaltyBtn');
+      const bCart = document.getElementById('bottomNavCartBtn');
+      const bAcc = document.getElementById('bottomNavAccountBtn');
+      if (bMenu) {
+        bMenu.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        });
+      }
+      if (bCats) bCats.addEventListener('click', openCategoriesSheet);
+      if (bLoy) bLoy.addEventListener('click', openLoyaltySheet);
+      if (bCart) bCart.addEventListener('click', openCartWithShine);
+      if (bAcc) bAcc.addEventListener('click', openAccountSheet);
       document.getElementById('copyUrlBtn').addEventListener('click', () => {
         copyTextToClipboard(window.location.href, 'تم نسخ رابط الموقع');
       });
@@ -7744,11 +8081,154 @@
       return `<div class="num" dir="ltr" style="font-weight:700;color:#54212A;padding:12px;">${escapeHtml(localPhone)}</div>`;
     }
 
+    function openCategoriesSheet() {
+      const body = document.getElementById('categoriesSheetBody');
+      if (!body) return;
+      body.innerHTML = `<div class="cat-sheet-grid">${CATEGORIES.map((cat) => {
+        const count = MENU_ITEMS.filter((i) => i.cat === cat.id).length;
+        const isCurrent = activeCategoryId === cat.id;
+        return `
+          <button type="button" class="cat-sheet-btn ${isCurrent ? 'is-current' : ''}" data-jump-cat="${escapeHtml(cat.id)}">
+            <span class="cat-sheet-title-wrap">
+              <span>${escapeHtml(cat.name)}</span>
+              ${cat.subtitle ? `<small class="cat-sheet-sub">${escapeHtml(cat.subtitle)}</small>` : ''}
+            </span>
+            <span class="cat-sheet-count num">${count} أصناف</span>
+          </button>
+        `;
+      }).join('')}</div>`;
+
+      body.querySelectorAll('[data-jump-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const catId = btn.dataset.jumpCat;
+          closeSheet('categoriesSheet');
+          if (searchQuery && searchQuery.trim()) {
+            const sInput = document.getElementById('searchInput');
+            const sClear = document.getElementById('searchClearBtn');
+            if (sInput) sInput.value = '';
+            if (sClear) sClear.hidden = true;
+            searchQuery = '';
+            renderMenu();
+          }
+          const sec = document.getElementById(`sec-${catId}`);
+          if (!sec) return;
+          scrollSpyLocked = true;
+          clearTimeout(scrollSpyLockTimer);
+          setActiveTab(catId, true);
+          sec.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+          scrollSpyLockTimer = setTimeout(() => { scrollSpyLocked = false; }, 700);
+        });
+      });
+
+      openSheet('categoriesSheet');
+    }
+
+    function openAccountSheet() {
+      const body = document.getElementById('accountSheetBody');
+      if (!body) return;
+
+      const acc = loyaltyState.account;
+      const target = loyaltyState.stampsTarget || 5;
+      const localPhone = acc ? formatLocalSaudiPhone(acc.phone) : '';
+      const stamps = acc ? Number(acc.stamps || 0) : 0;
+      const freeCups = acc ? Number(acc.free_cups || 0) : 0;
+
+      const quickLinksHtml = `
+        <div class="account-links-list">
+          <a class="account-link-btn" href="${escapeHtml(CONFIG.MAPS_URL || '#')}" target="_blank" rel="noopener noreferrer">
+            <span>📍 موقع الكافيه — حي العتيبية، مكة</span>
+            <span style="color:var(--muted);">خرائط قوقل</span>
+          </a>
+          <a class="account-link-btn" href="https://wa.me/${escapeHtml(CONFIG.WHATSAPP_NUMBER || '')}" target="_blank" rel="noopener noreferrer">
+            <span>💬 تواصل معنا عبر واتساب</span>
+            <span style="color:var(--muted);" class="num" dir="ltr">${escapeHtml(CONFIG.PHONE || '')}</span>
+          </a>
+          <button type="button" id="accountInstallAppBtn" class="account-link-btn">
+            <span>📲 تثبيت تطبيق واف كافيه على جوالك</span>
+            <span style="color:var(--muted);">تثبيت</span>
+          </button>
+        </div>
+      `;
+
+      if (acc) {
+        body.innerHTML = `
+          <div class="account-hero-card">
+            <div class="account-hero-row">
+              <div class="account-avatar" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="account-hero-meta">
+                <strong>${escapeHtml(acc.customer_name || 'ضيف واف كافيه')}</strong>
+                <span class="num" dir="ltr">${escapeHtml(localPhone)}</span>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid rgba(222,203,183,.18);font-size:var(--fs-xs);color:#DECBB7;">
+              <span>رصيدك الحالي: <strong class="num" style="color:#FAF5EF;">${stamps} / ${target}</strong></span>
+              <span>أكواب مجانية: <strong class="num" style="color:#FAF5EF;">${freeCups}</strong></span>
+            </div>
+          </div>
+
+          <button type="button" id="accountOpenLoyaltyBtn" class="btn-primary">⚡ عرض بطاقة الولاء والـ QR</button>
+
+          ${quickLinksHtml}
+
+          <button type="button" id="accountLogoutBtn" class="btn-secondary" style="width:100%;">تسجيل الخروج من الحساب</button>
+        `;
+
+        document.getElementById('accountOpenLoyaltyBtn').addEventListener('click', () => {
+          closeSheet('accountSheet');
+          openLoyaltySheet();
+        });
+        document.getElementById('accountLogoutBtn').addEventListener('click', () => {
+          saveLoyaltyToken('');
+          loyaltyState.account = null;
+          loyaltyState.transactions = [];
+          loyaltyState.useFreeCupInOrder = false;
+          loyaltyState.errorMsg = '';
+          updateHeroLoyaltyUI();
+          openAccountSheet();
+          showToast('تم تسجيل الخروج من حسابك');
+        });
+      } else {
+        body.innerHTML = `
+          <div class="account-hero-card">
+            <div class="account-hero-row">
+              <div class="account-avatar" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="account-hero-meta">
+                <strong>أهلاً بك في واف كافيه</strong>
+                <span>سجّل برقم جوالك واجمع 5 أكواب كبيرة والسادس مجاناً</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="accountLoginBtn" class="btn-primary">تسجيل الدخول / إنشاء حساب ولاء</button>
+
+          ${quickLinksHtml}
+        `;
+
+        document.getElementById('accountLoginBtn').addEventListener('click', () => {
+          closeSheet('accountSheet');
+          openLoyaltySheet();
+        });
+      }
+
+      document.getElementById('accountInstallAppBtn').addEventListener('click', () => {
+        closeSheet('accountSheet');
+        triggerInstallFlow();
+      });
+
+      openSheet('accountSheet');
+    }
+
     function updateHeroLoyaltyUI() {
       const btn = document.getElementById('heroLoyaltyBtn');
+      const eyebrow = document.getElementById('heroLoyaltyEyebrow');
       const title = document.getElementById('heroLoyaltyTitle');
       const sub = document.getElementById('heroLoyaltySub');
       const pill = document.getElementById('heroLoyaltyPill');
+      const navBadge = document.getElementById('bottomNavLoyaltyBadge');
       if (!btn || !title || !pill) return;
 
       const acc = loyaltyState.account;
@@ -7756,21 +8236,35 @@
       if (acc) {
         const freeCups = Number(acc.free_cups || 0);
         const stamps = Number(acc.stamps || 0);
+        const hasName = Boolean(acc.customer_name && acc.customer_name.trim());
         btn.classList.toggle('has-free', freeCups > 0);
-        title.textContent = acc.customer_name ? `نقاط ولاء • ${acc.customer_name}` : 'نقاط ولاء • أكواب واف';
+        if (eyebrow) eyebrow.hidden = !hasName;
+        title.classList.toggle('is-customer-name', hasName);
+        title.textContent = hasName ? acc.customer_name.trim() : 'نقاط ولاء • أكواب واف';
         if (freeCups > 0) {
           if (sub) sub.textContent = `مبروك! لديك ${freeCups} كوب مجاني جاهز للاستبدال • رصيدك الحالي ${stamps}/${target}`;
           pill.textContent = `${freeCups} مجاني`;
+          if (navBadge) {
+            navBadge.textContent = `${freeCups}🎁`;
+            navBadge.hidden = false;
+          }
         } else {
           const left = Math.max(1, target - stamps);
           if (sub) sub.textContent = `${stamps} من ${target} أكواب كبيرة • متبقي ${left} للكوب المجاني`;
           pill.textContent = `${stamps} / ${target}`;
+          if (navBadge) {
+            navBadge.textContent = `${stamps}/${target}`;
+            navBadge.hidden = false;
+          }
         }
       } else {
         btn.classList.remove('has-free');
+        if (eyebrow) eyebrow.hidden = true;
+        title.classList.remove('is-customer-name');
         title.textContent = 'نقاط ولاء • أكواب واف';
         if (sub) sub.textContent = loyaltyCfg.RULE_TEXT || 'كل كوب حجم كبير = 1 كوب • 5 أكواب والسادس مجاناً';
         pill.textContent = 'سجّل الآن';
+        if (navBadge) navBadge.hidden = true;
       }
     }
 
