@@ -6187,8 +6187,15 @@
     // SHEETS MANAGEMENT (Focus trap, Esc, Backdrop, Back button history)
     // =========================================================================
     function openSheet(sheetId, pushHistory = true) {
-      if (activeSheetId && activeSheetId !== sheetId) {
-        closeSheet(activeSheetId, false);
+      const prevSheetId = activeSheetId;
+      if (prevSheetId && prevSheetId !== sheetId) {
+        closeSheet(prevSheetId, true);
+        if (history.state && history.state.wafSheet === prevSheetId) {
+          try {
+            history.replaceState({ wafSheet: sheetId }, '');
+            pushHistory = false;
+          } catch {}
+        }
       }
       const el = document.getElementById(sheetId);
       if (!el) return;
@@ -8176,7 +8183,6 @@
         `;
 
         document.getElementById('accountOpenLoyaltyBtn').addEventListener('click', () => {
-          closeSheet('accountSheet');
           openLoyaltySheet();
         });
         document.getElementById('accountLogoutBtn').addEventListener('click', () => {
@@ -8209,13 +8215,12 @@
         `;
 
         document.getElementById('accountLoginBtn').addEventListener('click', () => {
-          closeSheet('accountSheet');
           openLoyaltySheet();
         });
       }
 
       document.getElementById('accountInstallAppBtn').addEventListener('click', () => {
-        closeSheet('accountSheet');
+        closeSheet('accountSheet', true);
         triggerInstallFlow();
       });
 
