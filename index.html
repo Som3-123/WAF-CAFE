@@ -1512,8 +1512,11 @@
 
     .loyalty-stamps-grid {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 264px;
+      width: 100%;
+      margin-inline: auto;
+      gap: 12px;
       align-items: center;
     }
 
@@ -1529,7 +1532,7 @@
       justify-content: center;
       font-family: var(--font-latin);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.96rem;
       position: relative;
       transition: transform var(--dur-base) var(--ease-spring), background-color var(--dur-fast) ease;
     }
@@ -1548,10 +1551,11 @@
       background-color: rgba(222, 203, 183, .14);
       color: #DECBB7;
       font-family: var(--font-body);
-      font-size: 0.66rem;
-      line-height: 1.15;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
       text-align: center;
-      padding: 2px;
+      padding: 6px;
     }
 
     .stamp-slot.is-reward.is-unlocked {
@@ -2881,6 +2885,7 @@
       width: 21px;
       height: 21px;
       flex-shrink: 0;
+      margin-top: 3px;
     }
 
     .bottom-nav-item.is-active {
@@ -2895,20 +2900,22 @@
 
     .bottom-nav-badge {
       position: absolute;
-      top: 3px;
-      inset-inline-end: 8%;
-      min-width: 18px;
-      height: 18px;
-      padding-inline: 5px;
+      top: 1px;
+      inset-inline-end: 2px;
+      min-width: 16px;
+      height: 16px;
+      padding-inline: 4px;
       border-radius: 999px;
       background-color: var(--ink);
       color: var(--on-ink);
-      font-size: 0.64rem;
+      font-size: 0.58rem;
+      line-height: 1;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+      pointer-events: none;
     }
 
     .bottom-nav-badge[hidden] {
@@ -6258,7 +6265,6 @@
             <div class="item-head">
               <h3 class="item-name">${escapeHtml(item.name)}</h3>
               ${item.nameEn ? `<div class="item-name-en">${escapeHtml(item.nameEn)}</div>` : ''}
-              ${item.desc ? `<p class="item-desc">${escapeHtml(item.desc)}</p>` : ''}
               ${contentsHtml}
             </div>
             <div class="item-foot">
@@ -6637,7 +6643,6 @@
           <div style="min-width:0;flex:1;">
             <div style="font-family:var(--font-display);font-weight:600;font-size:var(--fs-lg);line-height:1.3;">${escapeHtml(item.name)}</div>
             ${item.nameEn ? `<div class="item-name-en">${escapeHtml(item.nameEn)}${item.kcal ? ` ${formatKcalHtml(item.kcal)}` : ''}</div>` : ''}
-            ${item.desc ? `<p class="custom-item-desc">${escapeHtml(item.desc)}</p>` : ''}
           </div>
         </div>
         ${contentsHtml}
@@ -8944,14 +8949,23 @@
     async function loadCustomMenuItemsFromSupabase() {
       if (!supabaseClient) return;
       try {
-        const { data, error } = await supabaseClient
-          .from('menu_items_custom')
-          .select('id, cat, name, description, price, img_data, available')
-          .eq('available', true)
-          .order('created_at', { ascending: true });
-        if (error || !Array.isArray(data) || !data.length) return;
+        let rows = null;
+        const rpcRes = await supabaseClient.rpc('waf_public_menu_items');
+        if (!rpcRes.error && Array.isArray(rpcRes.data)) {
+          rows = rpcRes.data;
+        } else {
+          const tableRes = await supabaseClient
+            .from('menu_items_custom')
+            .select('id, cat, name, description, price, img_data, available')
+            .eq('available', true)
+            .order('created_at', { ascending: true });
+          if (!tableRes.error && Array.isArray(tableRes.data)) {
+            rows = tableRes.data;
+          }
+        }
+        if (!Array.isArray(rows) || !rows.length) return;
         let added = 0;
-        data.forEach((row) => {
+        rows.forEach((row) => {
           const customId = `custom-${row.id}`;
           if (MENU_ITEMS.some((m) => m.id === customId)) return;
           MENU_ITEMS.push({
@@ -8959,7 +8973,7 @@
             cat: row.cat,
             name: row.name,
             nameEn: '',
-            desc: row.description || 'مضاف حديثاً في واف كافيه.',
+            desc: '',
             price: Number(row.price || 0),
             img: row.img_data || '',
             available: row.available !== false
